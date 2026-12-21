@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>XV Años de Gabriela Vásquez Sánchez · 29 de enero de 2027</title>
+<meta name="description" content="Te invito a celebrar mis XV años. Viernes 29 de enero de 2027, 6:30 p.m., Bárbaro Campestre, sector Sajonia.">
+<meta name="theme-color" content="#b44a74">
+<meta property="og:title" content="XV Años · Gabriela Vásquez Sánchez">
+<meta property="og:description" content="Viernes 29 de enero de 2027 · 6:30 p.m. · Bárbaro Campestre, sector Sajonia">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+:root{
+  --rose-900:#6d2146; --rose-700:#9c3563; --rose-500:#d6709a; --rose-300:#f2b8cf; --rose-100:#fde8f0; --rose-50:#fff5f9;
+  --white:#fff; --ink:#4a2437; --silver-1:#f4f4f7; --silver-2:#c9ccd6; --silver-3:#8f94a3;
+  --silver:linear-gradient(120deg,#8f94a3 0%,#f6f6fa 22%,#b9bdca 45%,#ffffff 62%,#9a9fae 100%);
+  --serif:'Cormorant Garamond',Georgia,serif; --script:'Great Vibes','Brush Script MT',cursive;
+  --s1:8px; --s2:16px; --s3:24px; --s4:32px; --s5:48px; --s6:72px; --s7:112px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--serif);font-size:1.2rem;line-height:1.55;color:var(--ink);background:var(--rose-50);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+section{position:relative;padding:var(--s7) var(--s3);text-align:center}
+.wrap{max-width:640px;margin:0 auto}
+.silver-text{background:var(--silver);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:shine 7s linear infinite}
+@keyframes shine{to{background-position:-200% 0}}
+.eyebrow{font-size:.95rem;letter-spacing:.38em;text-transform:uppercase;font-weight:600}
+.script{font-family:var(--script);font-weight:400;line-height:1.1}
+.divider{display:flex;align-items:center;justify-content:center;gap:var(--s2);margin:var(--s4) auto;max-width:320px}
+.divider::before,.divider::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--silver-3),transparent)}
+.divider i{width:9px;height:9px;transform:rotate(45deg);background:var(--silver);border:1px solid var(--silver-3)}
+
+/* HERO */
+.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;color:var(--white);
+  background:radial-gradient(ellipse at 50% 18%,#c9628f 0%,#9c3563 45%,#6d2146 100%);overflow:hidden}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero .wrap{position:relative;z-index:2}
+.frame{position:absolute;inset:16px;border:1px solid rgba(255,255,255,.55);pointer-events:none;z-index:1}
+.frame::before{content:"";position:absolute;inset:6px;border:1px solid rgba(201,204,214,.45)}
+.hero .eyebrow{color:var(--rose-100);margin-bottom:var(--s3)}
+.xv{font-size:clamp(7rem,34vw,13rem);line-height:.9;font-weight:500;letter-spacing:.04em;margin:var(--s1) 0}
+.hero .name{font-size:clamp(3.6rem,17vw,6.6rem);color:var(--white);text-shadow:0 2px 24px rgba(0,0,0,.25)}
+.hero .surname{letter-spacing:.34em;text-transform:uppercase;font-size:1rem;color:var(--silver-1);margin-top:var(--s2)}
+.hero .when{margin-top:var(--s5);font-size:1.3rem;letter-spacing:.14em;text-transform:uppercase;color:var(--white)}
+.scroll-hint{position:absolute;bottom:34px;left:50%;transform:translateX(-50%);z-index:2;color:var(--rose-100);font-size:.8rem;letter-spacing:.3em;text-transform:uppercase;display:flex;flex-direction:column;align-items:center;gap:10px}
+.scroll-hint span{width:1px;height:38px;background:linear-gradient(var(--white),transparent);animation:drop 2s ease-in-out infinite}
+@keyframes drop{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* QUOTE */
+.quote{background:var(--white)}
+.quote .script{font-size:clamp(2.6rem,10vw,3.8rem);color:var(--rose-700);margin-bottom:var(--s3)}
+.quote p.txt{font-size:1.32rem;font-style:italic;color:var(--ink)}
+.quote .sign{margin-top:var(--s4);font-size:1rem;letter-spacing:.3em;text-transform:uppercase;color:var(--rose-700);font-weight:600}
+
+/* PARENTS */
+.parents{background:linear-gradient(180deg,var(--rose-100),var(--rose-50))}
+.parents h2,.details h2,.dress h2,.rsvp h2{font-family:var(--script);font-weight:400;font-size:clamp(2.8rem,11vw,4rem);color:var(--rose-700);line-height:1.1}
+.parents .grid{display:grid;gap:var(--s4);margin-top:var(--s4)}
+.parents .role{font-size:.9rem;letter-spacing:.35em;text-transform:uppercase;color:var(--silver-3);font-weight:600}
+.parents .who{font-size:1.9rem;font-weight:500;color:var(--rose-900)}
+
+/* COUNTDOWN */
+.count{background:radial-gradient(ellipse at 50% 0%,#b44a74,#6d2146);color:var(--white)}
+.count h2{font-family:var(--script);font-weight:400;font-size:clamp(2.6rem,10vw,3.6rem);margin-bottom:var(--s4)}
+.cd{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--s2);max-width:520px;margin:0 auto}
+.cd div{padding:var(--s3) 4px;border:1px solid rgba(255,255,255,.4);border-radius:14px;background:rgba(255,255,255,.08);backdrop-filter:blur(4px)}
+.cd b{display:block;font-size:clamp(2rem,10vw,3rem);font-weight:500;line-height:1}
+.cd small{display:block;margin-top:6px;font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--silver-2)}
+.count .done{font-size:1.5rem}
+
+/* DETAILS */
+.details{background:var(--white)}
+.cards{display:grid;gap:var(--s3);margin-top:var(--s5)}
+.card{padding:var(--s4) var(--s3);border-radius:22px;background:linear-gradient(160deg,var(--rose-50),var(--white));border:1px solid var(--silver-2);box-shadow:0 10px 36px rgba(156,53,99,.1);position:relative}
+.card::after{content:"";position:absolute;inset:6px;border:1px solid rgba(201,204,214,.7);border-radius:17px;pointer-events:none}
+.card .ic{font-size:1.9rem;color:var(--rose-500);margin-bottom:var(--s1)}
+.card .k{font-size:.85rem;letter-spacing:.35em;text-transform:uppercase;color:var(--silver-3);font-weight:600}
+.card .v{font-size:1.9rem;font-weight:500;color:var(--rose-900);line-height:1.2;margin-top:6px}
+.card .s{font-size:1.1rem;color:var(--ink);opacity:.85}
+.btns{display:flex;flex-wrap:wrap;gap:var(--s2);justify-content:center;margin-top:var(--s5)}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 var(--s4);border-radius:999px;font-family:var(--serif);font-size:1.05rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;cursor:pointer;border:1px solid var(--rose-700);transition:transform .2s,box-shadow .2s,background .2s}
+.btn.primary{background:linear-gradient(135deg,var(--rose-500),var(--rose-700));color:var(--white);border-color:transparent;box-shadow:0 8px 24px rgba(156,53,99,.35)}
+.btn.ghost{background:var(--white);color:var(--rose-700)}
+.btn:hover,.btn:focus-visible{transform:translateY(-2px);box-shadow:0 12px 28px rgba(156,53,99,.3)}
+.btn:focus-visible{outline:3px solid var(--rose-300);outline-offset:3px}
+
+/* DRESS */
+.dress{background:linear-gradient(180deg,var(--rose-50),var(--rose-100))}
+.dress .box{margin-top:var(--s4);padding:var(--s5) var(--s3);background:var(--white);border-radius:24px;border:1px solid var(--silver-2);box-shadow:0 12px 40px rgba(109,33,70,.1)}
+.dress h3{font-size:.95rem;letter-spacing:.38em;text-transform:uppercase;color:var(--rose-700);font-weight:600;margin-bottom:var(--s1)}
+.dress .formal{font-size:2.1rem;font-weight:500;color:var(--rose-900);margin-bottom:var(--s2)}
+.sw{display:flex;flex-wrap:wrap;justify-content:center;gap:var(--s2);margin:var(--s3) 0}
+.sw figure{width:78px}
+.sw span{display:block;width:54px;height:54px;margin:0 auto 8px;border-radius:50%;border:2px solid var(--white);box-shadow:0 0 0 1px var(--silver-2),0 6px 14px rgba(0,0,0,.14)}
+.sw figcaption{font-size:.9rem;line-height:1.2}
+.avoid{margin-top:var(--s3);padding:var(--s3);border-radius:16px;background:var(--rose-50);border:1px dashed var(--rose-500);font-size:1.12rem}
+.avoid .no{display:flex;justify-content:center;gap:var(--s2);margin-top:var(--s2)}
+.avoid .no span{position:relative;width:34px;height:34px;border-radius:50%;box-shadow:0 0 0 1px var(--silver-2)}
+.avoid .no span::after{content:"";position:absolute;left:-3px;right:-3px;top:50%;height:2px;background:#b3261e;transform:rotate(-40deg)}
+.tip{margin-top:var(--s3);font-style:italic;color:var(--rose-700);font-size:1.15rem}
+.young{display:grid;gap:var(--s3);margin-top:var(--s3);text-align:left}
+.young div{padding:var(--s3);border-radius:16px;background:var(--rose-50);border:1px solid var(--rose-300);text-align:center}
+.young b{display:block;font-size:.85rem;letter-spacing:.3em;text-transform:uppercase;color:var(--silver-3);margin-bottom:4px}
+.young p{font-size:1.35rem;color:var(--rose-900);font-weight:500}
+.rule{height:1px;background:linear-gradient(90deg,transparent,var(--silver-2),transparent);margin:var(--s5) 0 var(--s4)}
+
+/* RSVP */
+.rsvp{background:var(--white)}
+.rsvp p{margin:var(--s3) auto 0;max-width:460px}
+.rsvp .btns{margin-top:var(--s4)}
+footer{padding:var(--s6) var(--s3) calc(var(--s6) + env(safe-area-inset-bottom));text-align:center;color:var(--white);background:radial-gradient(ellipse at 50% 100%,#b44a74,#6d2146)}
+footer .script{font-size:clamp(3rem,12vw,4.4rem)}
+footer p{letter-spacing:.3em;text-transform:uppercase;font-size:.85rem;color:var(--silver-2);margin-top:var(--s2)}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(28px);transition:opacity .9s ease,transform .9s ease}
+.rv.in{opacity:1;transform:none}
+.d1{transition-delay:.12s}.d2{transition-delay:.24s}.d3{transition-delay:.36s}
+@media (min-width:720px){.parents .grid{grid-template-columns:1fr 1fr}.cards{grid-template-columns:repeat(3,1fr)}.wrap{max-width:760px}.young{grid-template-columns:1fr 1fr}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<header class="hero" id="inicio">
+  <canvas id="sparkles" aria-hidden="true"></canvas>
+  <div class="frame" aria-hidden="true"></div>
+  <div class="wrap">
+    <p class="eyebrow rv">Mis quince años</p>
+    <div class="xv silver-text rv d1" aria-label="XV">XV</div>
+    <h1 class="script name rv d2">Gabriela</h1>
+    <p class="surname rv d2">Vásquez Sánchez</p>
+    <p class="when rv d3">29 · enero · 2027</p>
+  </div>
+  <div class="scroll-hint" aria-hidden="true">Desliza<span></span></div>
+</header>
+
+<!-- FRASE -->
+<section class="quote">
+  <div class="wrap">
+    <div class="script rv">Con la bendición de Dios</div>
+    <div class="divider rv"><i></i></div>
+    <p class="txt rv d1">“Hay momentos en la vida que son especiales por sí solos, pero compartirlos con las personas que amamos los hace inolvidables. Con la bendición de Dios y de mis padres, Iván Vásquez y Catalina Sánchez, quiero invitarte a celebrar mis XV años. ¡Tu presencia será el mejor regalo en esta noche mágica!”</p>
+    <p class="sign rv d2">— Gabriela</p>
+  </div>
+</section>
+
+<!-- PADRES -->
+<section class="parents">
+  <div class="wrap">
+    <h2 class="rv">Mis padres</h2>
+    <div class="divider rv"><i></i></div>
+    <div class="grid">
+      <div class="rv d1"><p class="role">Papá</p><p class="who">Iván Vásquez</p></div>
+      <div class="rv d2"><p class="role">Mamá</p><p class="who">Catalina Sánchez</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CUENTA REGRESIVA -->
+<section class="count">
+  <div class="wrap">
+    <h2 class="rv">Faltan</h2>
+    <div class="cd rv d1" id="cd" role="timer" aria-live="off">
+      <div><b id="d">--</b><small>Días</small></div>
+      <div><b id="h">--</b><small>Horas</small></div>
+      <div><b id="m">--</b><small>Min</small></div>
+      <div><b id="s">--</b><small>Seg</small></div>
+    </div>
+  </div>
+</section>
+
+<!-- DETALLES -->
+<section class="details" id="detalles">
+  <div class="wrap">
+    <h2 class="rv">Celebremos juntos</h2>
+    <div class="divider rv"><i></i></div>
+    <div class="cards">
+      <div class="card rv"><div class="ic" aria-hidden="true">✦</div><p class="k">Fecha</p><p class="v">Viernes<br>29 de enero</p><p class="s">2027</p></div>
+      <div class="card rv d1"><div class="ic" aria-hidden="true">✦</div><p class="k">Hora</p><p class="v">6:30 p.m.</p><p class="s">Te esperamos puntual</p></div>
+      <div class="card rv d2"><div class="ic" aria-hidden="true">✦</div><p class="k">Lugar</p><p class="v">Bárbaro Campestre</p><p class="s">Sector Sajonia</p></div>
+    </div>
+    <div class="btns rv">
+      <a class="btn primary" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=B%C3%A1rbaro+Campestre+Sajonia">📍 Cómo llegar</a>
+      <button class="btn ghost" id="addCal" type="button">📅 Agendar fecha</button>
+    </div>
+  </div>
+</section>
+
+<!-- VESTUARIO -->
+<section class="dress">
+  <div class="wrap">
+    <h2 class="rv">Código de vestuario</h2>
+    <div class="divider rv"><i></i></div>
+    <div class="box rv">
+      <h3>Adultos</h3>
+      <p class="formal">Formal</p>
+      <p>Para que nuestra noche sea más especial, te invitamos a inspirarte en nuestra paleta de colores sugerida:</p>
+      <div class="sw">
+        <figure><span style="background:#111"></span><figcaption>Negro</figcaption></figure>
+        <figure><span style="background:#5b3a29"></span><figcaption>Café</figcaption></figure>
+        <figure><span style="background:#14284b"></span><figcaption>Azul oscuro</figcaption></figure>
+        <figure><span style="background:#b3182b"></span><figcaption>Rojo</figcaption></figure>
+        <figure><span style="background:#6b6b2d"></span><figcaption>Verde oliva</figcaption></figure>
+        <figure><span style="background:#0b6b4d"></span><figcaption>Verde esmeralda</figcaption></figure>
+        <figure><span style="background:#5c1022"></span><figcaption>Vinotinto</figcaption></figure>
+      </div>
+      <div class="avoid">
+        Con mucho cariño, te agradecemos evitar los tonos <b>dorado, plateado y champaña</b>, ya que están reservados para la quinceañera.
+        <div class="no" aria-hidden="true">
+          <span style="background:linear-gradient(135deg,#f5d77a,#c9a227)"></span>
+          <span style="background:linear-gradient(135deg,#f4f4f7,#9a9fae)"></span>
+          <span style="background:linear-gradient(135deg,#f7e7ce,#d9bf94)"></span>
+        </div>
+      </div>
+      <p class="tip">✧ Por ser una noche en sector campestre, te sugerimos llevar un abrigo.</p>
+
+      <div class="rule"></div>
+
+      <h3>Jóvenes</h3>
+      <div class="young">
+        <div><b>Mujeres</b><p>Vestido negro corto</p></div>
+        <div><b>Hombres</b><p>Camisa y pantalón negro</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RSVP -->
+<section class="rsvp">
+  <div class="wrap">
+    <h2 class="rv">¿Me acompañas?</h2>
+    <div class="divider rv"><i></i></div>
+    <p class="rv d1">Confirma tu asistencia para que esta noche sea perfecta.</p>
+    <div class="btns rv d2">
+      <a class="btn primary" id="rsvp" target="_blank" rel="noopener" href="#">💬 Confirmar por WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="script silver-text">Gabriela</div>
+  <p>XV años · 29 · 01 · 2027</p>
+</footer>
+
+<script>
+/* ====== CONFIGURACIÓN ====== */
+// Número de WhatsApp para confirmaciones, con indicativo y sin + (ej: "573001234567"). Si queda vacío, WhatsApp deja elegir el contacto.
+const RSVP_PHONE = "";
+const EVENT_START = new Date("2027-01-29T18:30:00-05:00");
+
+/* ====== Reveal al hacer scroll ====== */
+const io = new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} }), {threshold:.15});
+document.querySelectorAll('.rv').forEach(el => io.observe(el));
+
+/* ====== Cuenta regresiva ====== */
+const $ = id => document.getElementById(id);
+function tick(){
+  let ms = EVENT_START - new Date();
+  if(ms <= 0){ $('cd').outerHTML = '<p class="done script" style="font-size:2.6rem">¡Hoy es la gran noche!</p>'; return clearInterval(t); }
+  const s = Math.floor(ms/1000);
+  $('d').textContent = Math.floor(s/86400);
+  $('h').textContent = String(Math.floor(s%86400/3600)).padStart(2,'0');
+  $('m').textContent = String(Math.floor(s%3600/60)).padStart(2,'0');
+  $('s').textContent = String(s%60).padStart(2,'0');
+}
+const t = setInterval(tick,1000); tick();
+
+/* ====== RSVP WhatsApp ====== */
+const msg = encodeURIComponent("¡Hola! Confirmo mi asistencia a los XV años de Gabriela Vásquez Sánchez el 29 de enero de 2027. 💖 Nombre y número de personas: ");
+$('rsvp').href = `https://wa.me/${RSVP_PHONE}?text=${msg}`;
+
+/* ====== Agregar al calendario (.ics) ====== */
+$('addCal').addEventListener('click', () => {
+  const ics = ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//XV Gabriela//ES","BEGIN:VEVENT",
+    "UID:xv-gabriela-20270129@invitacion","DTSTAMP:20261221T000000Z",
+    "DTSTART:20270129T233000Z","DTEND:20270130T050000Z",
+    "SUMMARY:XV Años de Gabriela Vásquez Sánchez","LOCATION:Bárbaro Campestre\\, sector Sajonia",
+    "DESCRIPTION:Código de vestuario adultos: formal. Lleva un abrigo.",
+    "BEGIN:VALARM","TRIGGER:-P1D","ACTION:DISPLAY","DESCRIPTION:Mañana son los XV de Gabriela","END:VALARM",
+    "END:VEVENT","END:VCALENDAR"].join("\r\n");
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));
+  a.download = 'XV-Gabriela.ics'; a.click();
+});
+
+/* ====== Destellos plateados / rosados ====== */
+(function(){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const c = document.getElementById('sparkles'), x = c.getContext('2d');
+  let w,h,P=[];
+  const colors=['255,255,255','233,235,242','242,184,207'];
+  function size(){ const r=c.getBoundingClientRect(), d=Math.min(devicePixelRatio||1,2); w=c.width=r.width*d; h=c.height=r.height*d; x.setTransform(1,0,0,1,0,0); }
+  function mk(){ return {x:Math.random()*w,y:Math.random()*h,r:(Math.random()*1.8+.6)*(devicePixelRatio||1),v:Math.random()*.35+.08,p:Math.random()*6.28,s:Math.random()*.02+.008,c:colors[Math.random()*3|0]}; }
+  function star(p,a){ x.save(); x.translate(p.x,p.y); x.fillStyle=`rgba(${p.c},${a})`; x.beginPath();
+    const R=p.r*3,r=p.r*.5; for(let i=0;i<8;i++){const ang=i*Math.PI/4,rad=i%2?r:R; x.lineTo(Math.cos(ang)*rad,Math.sin(ang)*rad);} x.fill(); x.restore(); }
+  function init(){ size(); P=Array.from({length:Math.min(70,Math.round(w/16))},mk); }
+  function loop(){ x.clearRect(0,0,w,h); for(const p of P){ p.y-=p.v; p.p+=p.s*10; if(p.y<-10){p.y=h+10;p.x=Math.random()*w;} star(p,.25+.6*Math.abs(Math.sin(p.p))); } requestAnimationFrame(loop); }
+  addEventListener('resize',init); init(); loop();
+})();
+</script>
+</body>
+</html>

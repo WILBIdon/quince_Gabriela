@@ -1,0 +1,8 @@
+{
+  "name": "xv-gabriela",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Invitación web de XV años de Gabriela Vásquez Sánchez",
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=18" }
+}
