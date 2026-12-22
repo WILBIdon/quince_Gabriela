@@ -33,6 +33,8 @@ html.bloqueado{overflow:hidden}
 body{font-family:var(--serif);font-weight:500;font-size:1.25rem;line-height:1.5;color:var(--ink);background:#efe2e4;-webkit-font-smoothing:antialiased}
 body::before{content:"";position:fixed;inset:-40px;z-index:-1;background:url(assets/bg-blur.webp) center/cover;filter:blur(22px) saturate(1.1);opacity:.9}
 
+@media (max-width:560px){body::before{display:none}}
+
 /* ========= CAPAS FIJAS: foto · flores que caen · contenido · flores de adelante ========= */
 .capa{position:fixed;top:0;left:50%;width:var(--ancho);height:100vh;transform:translateX(-50%);overflow:hidden;pointer-events:none}
 @supports (height:100lvh){.capa{height:100lvh}}
@@ -53,7 +55,6 @@ section{position:relative;padding:0 24px}
   font-family:var(--script);font-weight:400;line-height:1.25;
   padding:.12em .3em .16em;margin-left:-.3em;margin-right:-.3em;
   color:var(--rose-d);
-  filter:drop-shadow(0 0 7px rgba(255,250,246,.95)) drop-shadow(0 0 16px rgba(255,246,240,.8));
 }
 @supports ((-webkit-background-clip:text) or (background-clip:text)){
   .brilla{
@@ -69,7 +70,7 @@ section{position:relative;padding:0 24px}
 h2.brilla{text-wrap:balance;font-size:clamp(3rem,13.4vw,4.4rem)}
 .label{font-family:var(--caps);font-size:.8rem;letter-spacing:.14em;font-weight:600;color:var(--steel)}
 
-.glint{position:absolute;width:22px;height:22px;color:#fff;opacity:0;pointer-events:none;filter:drop-shadow(0 0 5px #e8b94f) drop-shadow(0 0 2px #c9902a);animation:glint 4.6s ease-in-out infinite}
+.glint{position:absolute;width:26px;height:26px;color:#fff;stroke:#D9A53A;stroke-width:1.2;opacity:0;pointer-events:none;animation:glint 4.6s ease-in-out infinite}
 @keyframes glint{0%,56%,100%{transform:scale(0) rotate(0);opacity:0}76%{transform:scale(1.15) rotate(45deg);opacity:1}}
 
 /* ========= PORTADA ========= */
@@ -166,13 +167,58 @@ h2.brilla{text-wrap:balance;font-size:clamp(3rem,13.4vw,4.4rem)}
 .tip{margin-top:18px;font-style:italic;color:var(--rose-d)}
 
 /* ========= ENTRADAS ========= */
-.rv{opacity:0;transform:translateY(20px) scale(.97);transition:opacity .9s var(--suave),transform .9s var(--suave)}
-.rv.in{opacity:1;transform:none}
-.d1{transition-delay:.12s}.d2{transition-delay:.24s}.d3{transition-delay:.36s}.d4{transition-delay:.48s}
+.rv{opacity:0;transform:translateY(46px) scale(.9)}
+.rv.izq{transform:translateX(-90px) rotate(-6deg)}
+.rv.der{transform:translateX(90px) rotate(6deg)}
+.rv.in{opacity:1;transform:none;transition:opacity .8s ease-out,transform 1.15s cubic-bezier(.2,1.25,.35,1)}
+.rv.in.d1{transition-delay:.15s}.rv.in.d2{transition-delay:.35s}
+
+/* los títulos se escriben de izquierda a derecha */
+.escribe{-webkit-mask:linear-gradient(100deg,#000 42%,transparent 58%) 100% 0/260% 100% no-repeat;mask:linear-gradient(100deg,#000 42%,transparent 58%) 100% 0/260% 100% no-repeat}
+.escribe.in,.portal.abierto .escribe{-webkit-mask-position:0 0;mask-position:0 0;transition:-webkit-mask-position 1.9s cubic-bezier(.45,.1,.4,1),mask-position 1.9s cubic-bezier(.45,.1,.4,1)}
+.portal.abierto .escribe{transition-delay:.25s}
+.escribe.in.listo{-webkit-mask:none;mask:none}
+
+/* los textos entran palabra por palabra */
+.palabra{display:inline-block;opacity:0;transform:translateY(22px) rotate(5deg)}
+.gr.in .palabra{opacity:1;transform:none;transition:opacity .6s ease-out,transform .8s cubic-bezier(.2,1.3,.35,1);transition-delay:calc(var(--n)*42ms)}
+
+/* las tarjetas giran al entrar */
+.cd>div{opacity:0;transform:perspective(500px) rotateX(-95deg) translateY(30px);transform-origin:50% 0}
+.cd.in>div{opacity:1;transform:none;transition:opacity .4s ease-out,transform 1.1s cubic-bezier(.2,1.4,.35,1);transition-delay:calc(var(--n)*.16s)}
+.botones .abre{opacity:0;transform:perspective(700px) rotateY(85deg) scale(.7)}
+.botones .abre:nth-child(even){transform:perspective(700px) rotateY(-85deg) scale(.7)}
+.botones.in .abre{opacity:1;transform:none;transition:opacity .4s ease-out,transform 1.1s cubic-bezier(.2,1.3,.35,1);transition-delay:calc(var(--n)*.17s)}
+.botones.in .abre:active{transform:scale(.94);transition-duration:.15s;transition-delay:0s}
+.abre:not(.principal)::after{content:"";position:absolute;top:-10%;bottom:-10%;left:-70%;width:45%;background:linear-gradient(100deg,transparent,rgba(255,214,140,.4),rgba(255,255,255,.55),transparent);transform:skewX(-18deg);animation:pasa 5.2s ease-in-out calc(var(--n,0)*.35s) infinite;pointer-events:none}
+
+/* estrellas: aparecen, brillan y desaparecen en otro lugar */
+#estrellas{z-index:4}
+#estrellas i{position:absolute;background:center/contain no-repeat;opacity:0;will-change:transform,opacity;animation:estrella var(--dur) ease-in-out var(--ini) infinite}
+@keyframes estrella{
+  0%{transform:scale(0) rotate(-60deg);opacity:0}
+  18%{transform:scale(1.15) rotate(0);opacity:1}
+  30%{transform:scale(.55) rotate(8deg);opacity:.5}
+  44%{transform:scale(1.25) rotate(16deg);opacity:1}
+  56%{transform:scale(.6) rotate(24deg);opacity:.5}
+  68%{transform:scale(1) rotate(34deg);opacity:1}
+  88%,100%{transform:scale(0) rotate(80deg);opacity:0}
+}
 
 @media (max-height:640px),(min-width:560px) and (max-height:900px){.hint{display:none}}
 @media (min-width:560px) and (max-height:900px){.xv{font-size:15svh}.date{margin-top:8px}}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv,.carta,.carta-in>*{opacity:1!important;transform:none!important}html{scroll-behavior:auto}.btn::after,.abre.principal::after,.glint{display:none}}
+
+/* con "menos movimiento" (también lo activa el ahorro de batería en algunos celulares)
+   se quitan giros y desplazamientos grandes; quedan los fundidos, los brillos y pétalos lentos */
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .rv,.rv.izq,.rv.der,.palabra{transform:translateY(12px)}
+  .cd>div,.botones .abre,.botones .abre:nth-child(even){transform:scale(.94)}
+  .carta{transform:scale(.94)}
+  .rv.in,.gr.in .palabra,.cd.in>div,.botones.in .abre,.portal.abierto .carta{transform:none;transition-timing-function:ease-out}
+  .sprig use,.hint i,.cd b.cambia{animation:none}
+  @keyframes estrella{0%,100%{transform:scale(.8);opacity:0}25%,65%{transform:scale(1);opacity:1}45%{transform:scale(.9);opacity:.5}}
+}
 </style>
 </head>
 <body>
@@ -203,65 +249,65 @@ h2.brilla{text-wrap:balance;font-size:clamp(3rem,13.4vw,4.4rem)}
 <header class="hero" id="inicio">
   <div class="hero-in">
     <p class="eyebrow rv">Mis quince años</p>
-    <div class="xv brilla oro rv d1" role="img" aria-label="15 años">15</div>
-    <div class="nombre rv d2">
-      <h1 class="brilla">Gabriela</h1>
+    <div class="xv brilla oro escribe" role="img" aria-label="15 años">15</div>
+    <div class="nombre">
+      <h1 class="brilla escribe">Gabriela</h1>
       <svg class="glint" style="top:6%;left:2%" aria-hidden="true"><use href="#spark"/></svg>
       <svg class="glint" style="top:2%;right:14%;animation-delay:1.5s" aria-hidden="true"><use href="#spark"/></svg>
       <svg class="glint" style="bottom:20%;right:0;animation-delay:2.7s" aria-hidden="true"><use href="#spark"/></svg>
       <svg class="glint" style="bottom:10%;left:34%;animation-delay:3.6s" aria-hidden="true"><use href="#spark"/></svg>
     </div>
-    <p class="surname rv d3">Vásquez Sánchez</p>
-    <p class="date rv d3">29 de enero de 2027</p>
-    <div class="hint rv d4" aria-hidden="true">Desliza<i></i></div>
+    <p class="surname rv">Vásquez Sánchez</p>
+    <p class="date rv">29 de enero de 2027</p>
+    <div class="hint rv" aria-hidden="true">Desliza<i></i></div>
   </div>
 </header>
 
 <section class="quote">
   <div class="wrap">
-    <h2 class="brilla rv">Con la bendición de Dios</h2>
+    <h2 class="brilla escribe">Con la bendición de Dios</h2>
     <svg class="sprig rv" aria-hidden="true"><use href="#sprig"/></svg>
-    <p class="txt rv d1">“Hay momentos en la vida que son especiales por sí solos, pero compartirlos con las personas que amamos los hace inolvidables. Con la bendición de Dios y de mis padres, Iván Vásquez y Catalina Sánchez, quiero invitarte a celebrar mis 15 años. ¡Tu presencia será el mejor regalo en esta noche mágica!”</p>
+    <p class="txt gr palabras">“Hay momentos en la vida que son especiales por sí solos, pero compartirlos con las personas que amamos los hace inolvidables. Con la bendición de Dios y de mis padres, Iván Vásquez y Catalina Sánchez, quiero invitarte a celebrar mis 15 años. ¡Tu presencia será el mejor regalo en esta noche mágica!”</p>
   </div>
 </section>
 
 <section class="family">
   <div class="wrap">
     <div class="padres">
-      <h2 class="brilla rv">Mis padres</h2>
+      <h2 class="brilla escribe">Mis padres</h2>
       <div class="grid">
-        <div class="rv d1"><p class="label">Papá</p><p class="who">Iván<br>Vásquez</p></div>
-        <div class="rv d2"><p class="label">Mamá</p><p class="who">Catalina<br>Sánchez</p></div>
+        <div class="rv izq"><p class="label">Papá</p><p class="who">Iván<br>Vásquez</p></div>
+        <div class="rv der"><p class="label">Mamá</p><p class="who">Catalina<br>Sánchez</p></div>
       </div>
     </div>
-    <h2 class="brilla count-title rv">Faltan</h2>
-    <div class="cd" id="cd" role="timer" aria-live="off">
-      <div class="rv d1"><b id="d">--</b><small>días</small></div>
-      <div class="rv d2"><b id="h">--</b><small>horas</small></div>
-      <div class="rv d3"><b id="m">--</b><small>min</small></div>
-      <div class="rv d4"><b id="s">--</b><small>seg</small></div>
+    <h2 class="brilla count-title escribe">Faltan</h2>
+    <div class="cd gr" id="cd" role="timer" aria-live="off">
+      <div><b id="d">--</b><small>días</small></div>
+      <div><b id="h">--</b><small>horas</small></div>
+      <div><b id="m">--</b><small>min</small></div>
+      <div><b id="s">--</b><small>seg</small></div>
     </div>
   </div>
 </section>
 
 <section class="details" id="detalles">
   <div class="wrap">
-    <h2 class="brilla rv">Celebremos juntos</h2>
-    <p class="resumen rv d1">Viernes 29 de enero, 6:30 p.m.<br>Bárbaro Campestre, sector Sajonia</p>
+    <h2 class="brilla escribe">Celebremos juntos</h2>
+    <p class="resumen gr palabras">Viernes 29 de enero, 6:30 p.m.<br>Bárbaro Campestre, sector Sajonia</p>
     <p class="guia rv d1">Toca un botón para ver los detalles</p>
-    <div class="botones rv d2">
+    <div class="botones gr">
       <button class="abre" type="button" data-portal="p-fecha" aria-haspopup="dialog"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="6" y="9" width="28" height="25" rx="4"/><path d="M6 17h28M13 5v7M27 5v7"/><path d="M20 30c-4-3-5.500-4.600-5.500-6.400a2.700 2.700 0 0 1 5.500-.8 2.700 2.700 0 0 1 5.500.8C25.500 25.400 24 27 20 30z"/></svg>Fecha y hora</button>
       <button class="abre" type="button" data-portal="p-lugar" aria-haspopup="dialog"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 36C12 27 8 21 8 15.500a12 12 0 0 1 24 0C32 21 28 27 20 36z"/><circle cx="20" cy="15.500" r="4.500"/></svg>Cómo llegar</button>
       <button class="abre" type="button" data-portal="p-adultos" aria-haspopup="dialog"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="16.500" y="15.500" width="7" height="9" rx="2"/><path d="M16.500 18 6 11.500c-1.500 5-1.500 12 0 17L16.500 22M23.500 18 34 11.500c1.500 5 1.500 12 0 17L23.500 22"/></svg>Vestuario adultos</button>
       <button class="abre" type="button" data-portal="p-jovenes" aria-haspopup="dialog"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M14 5v5c0 3 1.500 5 2 8L8 33c7 3 17 3 24 0l-8-15c.5-3 2-5 2-8V5M14 9c3 3 9 3 12 0M16 18h8"/></svg>Vestuario jóvenes</button>
     </div>
-    <button class="abre principal rv d3" type="button" data-portal="p-rsvp" aria-haspopup="dialog"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="4" y="9" width="32" height="23" rx="3"/><path d="m5 11 15 12 15-12"/></svg>Confirmar asistencia</button>
+    <div class="rv"><button class="abre principal" type="button" data-portal="p-rsvp" aria-haspopup="dialog"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="4" y="9" width="32" height="23" rx="3"/><path d="m5 11 15 12 15-12"/></svg>Confirmar asistencia</button></div>
   </div>
 </section>
 
 <section class="cierre" id="cierre">
-  <div class="firma rv d1">
-    <div class="brilla">Gabriela</div>
+  <div class="firma">
+    <div class="brilla escribe">Gabriela</div>
     <svg class="glint" style="top:8%;left:4%" aria-hidden="true"><use href="#spark"/></svg>
     <svg class="glint" style="top:20%;right:4%;animation-delay:1.8s" aria-hidden="true"><use href="#spark"/></svg>
     <svg class="glint" style="bottom:12%;left:46%;animation-delay:3s" aria-hidden="true"><use href="#spark"/></svg>
@@ -272,12 +318,13 @@ h2.brilla{text-wrap:balance;font-size:clamp(3rem,13.4vw,4.4rem)}
 </main>
 
 <div class="capa" id="capa-flores" aria-hidden="true"><div class="foto"><img src="assets/flores-arriba.webp" alt="" width="1104" height="760"><img class="abajo" src="assets/flores-abajo.webp" alt="" width="1104" height="536"></div></div>
+<div class="capa" id="estrellas" aria-hidden="true"></div>
 
 <!-- VENTANAS -->
 <div class="portal" id="p-fecha" role="dialog" aria-modal="true" aria-labelledby="t-fecha"><div class="carta">
   <button class="cerrar" type="button" aria-label="Cerrar"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 3l14 14M17 3 3 17"/></svg></button>
   <div class="carta-in"><img class="flor" src="assets/flores-arriba.webp" alt="">
-    <h2 class="brilla" id="t-fecha">Fecha y hora</h2>
+    <h2 class="brilla escribe" id="t-fecha">Fecha y hora</h2>
     <div class="bloque"><p class="v">Viernes 29 de enero de 2027</p></div>
     <div class="bloque"><p class="v">6:30 p.m.</p><p>Te esperamos puntual</p></div>
     <button class="btn" id="addCal" type="button">Agendar fecha</button>
@@ -286,7 +333,7 @@ h2.brilla{text-wrap:balance;font-size:clamp(3rem,13.4vw,4.4rem)}
 <div class="portal" id="p-lugar" role="dialog" aria-modal="true" aria-labelledby="t-lugar"><div class="carta">
   <button class="cerrar" type="button" aria-label="Cerrar"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 3l14 14M17 3 3 17"/></svg></button>
   <div class="carta-in"><img class="flor" src="assets/flores-arriba.webp" alt="">
-    <h2 class="brilla" id="t-lugar">Cómo llegar</h2>
+    <h2 class="brilla escribe" id="t-lugar">Cómo llegar</h2>
     <div class="bloque"><p class="v">Bárbaro Campestre</p><p>Sector Sajonia</p></div>
     <p class="tip">Por ser una noche en sector campestre, te sugerimos llevar un abrigo.</p>
     <a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=B%C3%A1rbaro+Campestre+Sajonia">Abrir en el mapa</a>
@@ -295,7 +342,7 @@ h2.brilla{text-wrap:balance;font-size:clamp(3rem,13.4vw,4.4rem)}
 <div class="portal" id="p-adultos" role="dialog" aria-modal="true" aria-labelledby="t-adultos"><div class="carta">
   <button class="cerrar" type="button" aria-label="Cerrar"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 3l14 14M17 3 3 17"/></svg></button>
   <div class="carta-in"><img class="flor" src="assets/flores-arriba.webp" alt="">
-    <h2 class="brilla" id="t-adultos">Vestuario adultos</h2>
+    <h2 class="brilla escribe" id="t-adultos">Vestuario adultos</h2>
     <p class="v">Formal</p>
     <p class="bloque">Para que nuestra noche sea más especial, te invitamos a inspirarte en nuestra paleta de colores sugerida:</p>
     <div class="sw">
@@ -320,7 +367,7 @@ h2.brilla{text-wrap:balance;font-size:clamp(3rem,13.4vw,4.4rem)}
 <div class="portal" id="p-jovenes" role="dialog" aria-modal="true" aria-labelledby="t-jovenes"><div class="carta">
   <button class="cerrar" type="button" aria-label="Cerrar"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 3l14 14M17 3 3 17"/></svg></button>
   <div class="carta-in"><img class="flor" src="assets/flores-arriba.webp" alt="">
-    <h2 class="brilla" id="t-jovenes">Vestuario jóvenes</h2>
+    <h2 class="brilla escribe" id="t-jovenes">Vestuario jóvenes</h2>
     <div class="bloque"><p class="label">Mujeres</p><p class="v">Vestido negro corto</p></div>
     <div class="bloque"><p class="label">Hombres</p><p class="v">Camisa y pantalón negro</p></div>
   </div></div></div>
@@ -328,7 +375,7 @@ h2.brilla{text-wrap:balance;font-size:clamp(3rem,13.4vw,4.4rem)}
 <div class="portal" id="p-rsvp" role="dialog" aria-modal="true" aria-labelledby="t-rsvp"><div class="carta">
   <button class="cerrar" type="button" aria-label="Cerrar"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 3l14 14M17 3 3 17"/></svg></button>
   <div class="carta-in"><img class="flor" src="assets/flores-arriba.webp" alt="">
-    <h2 class="brilla" id="t-rsvp">¿Me acompañas?</h2>
+    <h2 class="brilla escribe" id="t-rsvp">¿Me acompañas?</h2>
     <p class="bloque">Confirma tu asistencia para que esta noche sea perfecta.</p>
     <a class="btn" id="rsvp" target="_blank" rel="noopener" href="#">Confirmar por WhatsApp</a>
   </div></div></div>
@@ -343,14 +390,44 @@ const EVENT_START = new Date("2027-01-29T18:30:00-05:00");
 
 const QUIETO = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-/* ====== Entradas al hacer scroll y brillo solo en los títulos visibles ====== */
-const io = new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} }), {threshold:.15,rootMargin:'0px 0px -8% 0px'});
-document.querySelectorAll('.rv').forEach(el => io.observe(el));
+/* ====== Textos y tarjetas que entran ====== */
+document.querySelectorAll('.palabras').forEach(p => {
+  let n = 0;
+  [...p.childNodes].forEach(nodo => {
+    if(nodo.nodeType !== 3) return;
+    const f = document.createDocumentFragment();
+    nodo.textContent.split(/(\s+)/).forEach(x => {
+      if(!x.trim()) return f.append(x);
+      const e = document.createElement('span'); e.className = 'palabra'; e.style.setProperty('--n', n++); e.textContent = x; f.append(e);
+    });
+    nodo.replaceWith(f);
+  });
+});
+document.querySelectorAll('.cd,.botones').forEach(g => [...g.children].forEach((h,i) => h.style.setProperty('--n', i)));
+
+const portada = [...document.querySelectorAll('.hero .escribe,.hero .rv')];
+const entran = [...document.querySelectorAll('.rv,.gr,main .escribe')].filter(el => !portada.includes(el));
+function entrar(el){ if(el.classList.contains('in')) return; el.classList.add('in'); if(el.classList.contains('escribe')){ Flores.estela(el); setTimeout(() => el.classList.toggle('listo', el.classList.contains('in')), 2000); } }
+// las flores de abajo tapan la parte baja de la pantalla: se anima al salir de detrás de ellas, no antes
+const tapado = () => Math.round(Math.min(innerHeight*.34, document.querySelector('.foto').offsetHeight*.19));
+let ioEntra;
+function vigilar(){
+  if(ioEntra) ioEntra.disconnect();
+  ioEntra = new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting) entrar(e.target); }), {threshold:.12, rootMargin:`0px 0px -${tapado()}px 0px`});
+  entran.forEach(el => ioEntra.observe(el));
+}
+// al volver a subir se preparan otra vez, para que el efecto se repita
+const ioSale = new IntersectionObserver(es => es.forEach(e => { if(!e.isIntersecting && e.boundingClientRect.top > innerHeight) e.target.classList.remove('in','listo'); }));
+entran.forEach(el => ioSale.observe(el));
+let anchoVigilado = innerWidth;
+addEventListener('resize', () => { if(innerWidth !== anchoVigilado){ anchoVigilado = innerWidth; vigilar(); } });
+
 const ioBrillo = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('viva', e.isIntersecting)));
 document.querySelectorAll('.brilla').forEach(el => ioBrillo.observe(el));
 
 /* ====== Fondo fijo: la foto sube despacio mientras se baja ====== */
 (function(){
+  if(QUIETO) return;
   const fotos = document.querySelectorAll('.foto'), capa = document.getElementById('capa-foto');
   let pendiente = false;
   function mover(){
@@ -381,8 +458,7 @@ t = setInterval(tick,1000); tick();
 
 /* ====== Pétalos, rosas y estrellas ====== */
 const Flores = (function(){
-  if(QUIETO) return {rafaga(){}};
-  const DPR = Math.min(devicePixelRatio || 1, 2), azar = (a,b) => a + Math.random()*(b-a), de = l => l[Math.random()*l.length|0];
+  const DPR = Math.min(devicePixelRatio || 1, 1.5), azar = (a,b) => a + Math.random()*(b-a), de = l => l[Math.random()*l.length|0];
   const lienzo = (w,h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
 
   function petalo(claro, medio, hondo){
@@ -409,7 +485,7 @@ const Flores = (function(){
   const ROSAS = [1,2,3].map(n => { const i = new Image(); i.src = `assets/rosa-${n}.webp`; return i; });
 
   const fondo = $('caida'), frente = $('rafaga'), xf = fondo.getContext('2d'), xr = frente.getContext('2d');
-  let W, H, lluvia = [], chispas = [], golpe = [], anda = false, antes = 0;
+  let W, H, lluvia = [], golpe = [], anda = false, antes = 0;
 
   function medir(){
     for(const c of [fondo, frente]){ c.width = c.clientWidth*DPR; c.height = c.clientHeight*DPR; }
@@ -418,14 +494,10 @@ const Flores = (function(){
   function caer(p, inicio){
     const tipo = Math.random();
     p.img = tipo < .16 ? de(ROSAS) : de(PETALOS); p.rosa = tipo < .16;
-    p.t = p.rosa ? azar(26,40) : azar(13,25);
+    p.t = p.rosa ? azar(28,42) : azar(15,29);
     p.x = p.rosa ? de([azar(-10,W*.13), azar(W*.87,W+10)]) : azar(-20,W+20); p.y = inicio ? azar(-40,H) : azar(-90,-30);
-    p.vy = azar(24,50) * (p.rosa ? 1.15 : 1); p.amp = p.rosa ? azar(4,10) : azar(14,40); p.f = azar(.5,1.1); p.fase = azar(0,6.28);
-    p.g = azar(0,6.28); p.vg = azar(-1,1) * (p.rosa ? .5 : 1); p.vol = azar(.8,1.9); return p;
-  }
-  function brillar(s, inicio){
-    s.img = de(ESTRELLAS); s.t = azar(9,24); s.x = azar(0,W); s.y = inicio ? azar(0,H) : -20;
-    s.vy = azar(10,26); s.f = azar(1.4,3.2); s.fase = azar(0,6.28); return s;
+    p.vy = azar(30,62) * (p.rosa ? 1.15 : 1) * (QUIETO ? .5 : 1); p.amp = p.rosa ? azar(4,10) : azar(14,40); p.f = azar(.5,1.1); p.fase = azar(0,6.28);
+    p.g = azar(0,6.28); p.vg = azar(-1,1) * (p.rosa ? .5 : 1); p.vol = azar(.8,1.9) * (QUIETO ? .4 : 1); return p;
   }
   function pinta(x, img, px, py, tam, giro, sx, alfa){
     if(img.complete === false || alfa <= 0) return;
@@ -436,10 +508,6 @@ const Flores = (function(){
     if(!anda) return;
     const dt = Math.min(.05, (ahora-antes)/1000 || .016), seg = ahora/1000; antes = ahora;
     xf.clearRect(0,0,fondo.width,fondo.height);
-    for(const s of chispas){
-      s.y += s.vy*dt; if(s.y > H+20) brillar(s);
-      const b = Math.max(0, Math.sin(seg*s.f + s.fase)); pinta(xf, s.img, s.x, s.y, s.t*(.5+b*.7), 0, 1, b);
-    }
     for(const p of lluvia){
       p.y += p.vy*dt; p.g += p.vg*dt; if(p.y > H+50) caer(p);
       pinta(xf, p.img, p.x + Math.sin(seg*p.f + p.fase)*p.amp, p.y, p.t, p.g, p.rosa ? 1 : .35 + .65*Math.abs(Math.cos(seg*p.vol + p.fase)), .95);
@@ -460,26 +528,49 @@ const Flores = (function(){
     requestAnimationFrame(cuadro);
   }
   function rafaga(x, y, n = 44, fuerza = 1){
+    if(QUIETO){ n = n*.4|0; fuerza *= .45; }
     for(let i=0; i<n && golpe.length < 130; i++){
       const r = Math.random(), luz = r < .36, rosa = r > .9, a = azar(0,6.28), v = azar(160,820)*fuerza;
       golpe.push({img: luz ? de(ESTRELLAS) : rosa ? de(ROSAS) : de(PETALOS), luz, plano: luz||rosa, x, y, vx: Math.cos(a)*v, vy: Math.sin(a)*v - 190*fuerza,
         peso: luz ? 60 : 210, t: luz ? azar(14,34) : rosa ? azar(28,46) : azar(14,28), g: luz ? 0 : azar(0,6.28), vg: luz ? 0 : azar(-3,3), fase: azar(0,6.28), edad: -azar(0,.12), vida: azar(1.7,3.2)});
     }
   }
+  // polvo de estrellas que sigue al título mientras se escribe
+  function estela(el){
+    const ini = performance.now(), dura = 1700;
+    const id = setInterval(() => {
+      const k = (performance.now()-ini)/dura; if(k >= 1) return clearInterval(id);
+      const r = el.getBoundingClientRect(), luz = Math.random() < .8;
+      golpe.push({img: luz ? de(ESTRELLAS) : de(PETALOS), luz, plano: luz, x: r.left + r.width*(.06+.9*k) + azar(-10,10), y: r.top + r.height*azar(.2,.8),
+        vx: azar(-40,50), vy: azar(-70,10), peso: 70, t: luz ? azar(12,30) : azar(12,18), g: luz ? 0 : azar(0,6.28), vg: luz ? 0 : azar(-2,2), fase: azar(0,6.28), edad: 0, vida: azar(.8,1.6)});
+    }, 55);
+  }
   function marcha(){ const quiere = !document.hidden; if(quiere && !anda){ anda = true; antes = performance.now(); requestAnimationFrame(cuadro); } else if(!quiere) anda = false; }
   medir();
-  lluvia = Array.from({length: W < 480 ? 17 : 24}, () => caer({}, true));
-  chispas = Array.from({length: W < 480 ? 24 : 34}, () => brillar({}, true));
+  lluvia = Array.from({length: (W < 480 ? 20 : 28) * (QUIETO ? .5 : 1)}, () => caer({}, true));
+
+  const cielo = $('estrellas'), DIBUJOS = ESTRELLAS.map(c => `url(${c.toDataURL()})`);
+  function ubicar(e){
+    const t = azar(16,40); e.style.width = e.style.height = t + 'px';
+    e.style.left = azar(-2,94) + '%'; e.style.top = azar(1,95) + '%'; e.style.backgroundImage = de(DIBUJOS);
+  }
+  for(let i = 0; i < (W < 480 ? 20 : 28); i++){
+    const e = document.createElement('i'), dur = azar(2.6,5.2);
+    e.style.setProperty('--dur', dur + 's'); e.style.setProperty('--ini', -azar(0,dur) + 's');
+    e.addEventListener('animationiteration', () => ubicar(e)); ubicar(e); cielo.append(e);
+  }
   let anchoPrevio = innerWidth;
   addEventListener('resize', () => { const cambio = innerWidth !== anchoPrevio; anchoPrevio = innerWidth; medir(); if(cambio) lluvia.forEach(p => caer(p, true)); });
   document.addEventListener('visibilitychange', marcha); marcha();
-  return {rafaga};
+  return {rafaga, estela};
 })();
 
-/* ráfaga de bienvenida alrededor del nombre, y otra al llegar a la firma */
-addEventListener('load', () => setTimeout(() => {
-  if(scrollY < innerHeight*.4) Flores.rafaga(innerWidth/2, innerHeight*.48, 56, 1.1);
-}, 700));
+/* portada: se escribe el 15, luego el nombre con su ráfaga, luego los datos */
+addEventListener('load', () => (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => {
+  [200, 500, 1300, 2700, 3100, 3700].forEach((ms, i) => portada[i] && setTimeout(entrar, ms, portada[i]));
+  setTimeout(() => { if(scrollY < innerHeight*.4) Flores.rafaga(innerWidth/2, innerHeight*.5, 56, 1.1); }, 2700);
+  vigilar();
+}));
 new IntersectionObserver((es, o) => es.forEach(e => { if(e.isIntersecting){ o.disconnect(); const r = e.target.getBoundingClientRect(); Flores.rafaga(innerWidth/2, r.top + r.height/2, 50, 1); } }), {threshold:.6}).observe(document.querySelector('.firma'));
 
 /* ====== Ventanas ====== */
