@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" class="intro-on guardada">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -9,8 +9,7 @@
 <meta property="og:title" content="15 Años · Gabriela Vásquez Sánchez">
 <meta property="og:description" content="Viernes 29 de enero de 2027 · 6:30 p.m. · Bárbaro Campestre, sector Sajonia">
 <meta property="og:type" content="website">
-<link rel="preload" as="image" href="assets/fondo.webp" type="image/webp">
-<link rel="preload" as="font" type="font/woff2" href="assets/fonts/great-vibes-latin-400-normal.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/cinzel-latin-600-normal.woff2" crossorigin>
 <style>
 @font-face{font-family:'Great Vibes';src:url(assets/fonts/great-vibes-latin-400-normal.woff2) format('woff2');font-weight:400;font-display:swap}
 @font-face{font-family:'Cinzel';src:url(assets/fonts/cinzel-latin-500-normal.woff2) format('woff2');font-weight:500;font-display:swap}
@@ -34,6 +33,35 @@ body{font-family:var(--serif);font-weight:500;font-size:1.25rem;line-height:1.5;
 body::before{content:"";position:fixed;inset:-40px;z-index:-1;background:url(assets/bg-blur.webp) center/cover;filter:blur(22px) saturate(1.1);opacity:.9}
 
 @media (max-width:560px){body::before{display:none}}
+
+/* ========= ENTRADA: sobre y video ========= */
+html.intro-on{overflow:hidden}
+html.intro-on body{overflow:hidden}
+picture{display:contents}
+/* la tarjeta no se dibuja ni se anima mientras el sobre está cerrado */
+html.guardada .sheet,html.guardada .portal,html.guardada body::before,html.intro-on #estrellas{display:none}
+html.intro-on .sheet *,html.intro-on .sheet *::after{animation-play-state:paused!important}
+.intro{position:fixed;inset:0;z-index:50;overflow:hidden;background:#e9dfd3 url(data:image/webp;base64,UklGRtIAAABXRUJQVlA4IMYAAACwBQCdASoSACAAPt1kp02opaOiMBgIARAbiWUAsP3/5GAAsWID5xydB12I70Qt4TouVB7YOYAA/u1K74QL6iZQeh2e3NWaxgYILI9qFHZXtDTkW7QJhqhv2LLPb7AsHdUEZ23906a7z0ftheKTEwIwm2G/c41PyQUsnAhpgTWWnu16Chf3+z6cFqx9qyFU42PBUKFqi5ljLJN+RNvytcwSHwgBF+qbIpctrCmvXsJ5rftmH6qoZebGPm49zEU5R4RfAbjnAAA=) center/cover;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.escena{--h:max(100vh,min(100vw,480px)*1.7778);position:absolute;top:50%;left:50%;height:var(--h);width:calc(var(--h)*.5625);transform:translate(-50%,-50%);background:url(data:image/webp;base64,UklGRtIAAABXRUJQVlA4IMYAAACwBQCdASoSACAAPt1kp02opaOiMBgIARAbiWUAsP3/5GAAsWID5xydB12I70Qt4TouVB7YOYAA/u1K74QL6iZQeh2e3NWaxgYILI9qFHZXtDTkW7QJhqhv2LLPb7AsHdUEZ23906a7z0ftheKTEwIwm2G/c41PyQUsnAhpgTWWnu16Chf3+z6cFqx9qyFU42PBUKFqi5ljLJN+RNvytcwSHwgBF+qbIpctrCmvXsJ5rftmH6qoZebGPm49zEU5R4RfAbjnAAA=) center/100% 100%}
+@supports (height:100dvh){.escena{--h:max(100dvh,min(100vw,480px)*1.7778)}}
+.escena video,.sobre,.sobre img{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover}
+.sobre{transition:opacity .35s linear}
+.halo{position:absolute;left:50%;top:56.8%;width:26%;aspect-ratio:1;margin:-13% 0 0 -13%;border-radius:50%;background:radial-gradient(circle,rgba(255,240,196,.95),rgba(246,205,120,.5) 38%,rgba(246,205,120,0) 70%);mix-blend-mode:soft-light;animation:halo 2.4s ease-in-out infinite;transition:opacity .3s}
+@keyframes halo{0%,100%{transform:scale(.75);opacity:.35}50%{transform:scale(1.25);opacity:1}}
+.tocar{position:absolute;left:50%;top:74%;transform:translate(-50%,-50%);border:0;background:none;padding:12px;cursor:pointer;transition:opacity .3s}
+.tocar span{display:block;white-space:nowrap;font-family:var(--caps);font-weight:600;font-size:clamp(.82rem,4vw,1.05rem);letter-spacing:.05em;color:#fff;padding:clamp(11px,3.4vw,15px) clamp(16px,5.6vw,26px);border-radius:99px;background:linear-gradient(120deg,#B4506C,#8C2F4B);border:1px solid #E3C27C;box-shadow:0 10px 24px rgba(91,45,64,.35);animation:late-boton 2.4s ease-in-out infinite}
+@keyframes late-boton{0%,100%{transform:none;box-shadow:0 10px 24px rgba(91,45,64,.35),0 0 0 0 rgba(227,194,124,.7)}50%{transform:scale(1.045);box-shadow:0 12px 28px rgba(91,45,64,.4),0 0 0 12px rgba(227,194,124,0)}}
+.tocar:focus-visible{outline:none}.tocar:focus-visible span{outline:3px solid #5B2D40;outline-offset:4px}
+.espera-video{position:absolute;left:50%;top:74%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:12px;font-family:var(--caps);font-weight:600;font-size:1rem;color:var(--mauve);background:rgba(255,250,246,.86);padding:12px 22px;border-radius:99px}
+.espera-video i{width:20px;height:20px;border-radius:50%;border:2.5px solid rgba(154,59,86,.25);border-top-color:var(--rose-d);animation:vuelta .8s linear infinite}
+@keyframes vuelta{to{transform:rotate(360deg)}}
+.saltar{position:absolute;right:16px;top:calc(env(safe-area-inset-top) + 16px);min-height:44px;padding:0 18px;border-radius:99px;border:1px solid rgba(255,255,255,.55);background:rgba(60,30,42,.5);color:#fff;font-family:var(--caps);font-weight:600;font-size:.85rem;cursor:pointer}
+.intro [hidden]{display:none}
+.intro.tocado{cursor:default}.intro.tocado .tocar,.intro.tocado .halo{opacity:0;pointer-events:none;animation:none}
+.intro.corre .sobre{opacity:0}.intro.sale .saltar{display:none}
+@media (min-width:600px){.intro::before{content:"";position:absolute;inset:-60px;background:inherit;filter:blur(38px)}}
+.intro.sale{opacity:0;pointer-events:none;transition:opacity 1.1s ease-in-out}
+.intro.sale .escena{transform:translate(-50%,-50%) scale(1.12);transition:transform 1.2s ease-in}
 
 /* ========= CAPAS FIJAS: foto · flores que caen · contenido · flores de adelante ========= */
 .capa{position:fixed;top:0;left:50%;width:var(--ancho);height:100vh;transform:translateX(-50%);overflow:hidden;pointer-events:none}
@@ -250,7 +278,18 @@ h2.brilla{text-wrap:balance;font-size:clamp(3rem,13.4vw,4.4rem)}
   </symbol>
 </svg>
 
-<div class="capa" id="capa-foto" aria-hidden="true"><div class="foto"><img src="assets/fondo.webp" alt="" width="1104" height="2576"></div></div>
+<div class="intro" id="intro">
+  <div class="escena">
+    <video id="video" playsinline preload="none" disablepictureinpicture tabindex="-1" aria-hidden="true"></video>
+    <picture class="sobre"><source type="image/avif" srcset="assets/sobre-720.avif 720w, assets/sobre-1080.avif 1080w" sizes="max(100vw,57vh)"><img id="sobre" src="assets/sobre-720.webp" srcset="assets/sobre-720.webp 720w, assets/sobre-1080.webp 1080w" sizes="max(100vw,57vh)" width="1080" height="1920" alt="Sobre rosado con sello dorado que dice: Una invitación especial" fetchpriority="high"></picture>
+    <i class="halo" aria-hidden="true"></i>
+  </div>
+  <button class="tocar" id="tocar" type="button"><span>Toca para abrir</span></button>
+  <div class="espera-video" id="espera" role="status" hidden><i aria-hidden="true"></i>Abriendo…</div>
+  <button class="saltar" id="saltar" type="button" hidden>Saltar</button>
+</div>
+
+<div class="capa" id="capa-foto" aria-hidden="true"><div class="foto"><picture><source type="image/avif" data-srcset="assets/fondo.avif"><img data-src="assets/fondo.webp" alt="" width="1104" height="2576"></picture></div></div>
 <canvas class="capa" id="caida" aria-hidden="true"></canvas>
 
 <main class="sheet" id="contenido">
@@ -345,13 +384,13 @@ h2.brilla{text-wrap:balance;font-size:clamp(3rem,13.4vw,4.4rem)}
 
 </main>
 
-<div class="capa" id="capa-flores" aria-hidden="true"><div class="foto"><img src="assets/flores-arriba.webp" alt="" width="1104" height="760"><img class="abajo" src="assets/flores-abajo.webp" alt="" width="1104" height="536"></div></div>
+<div class="capa" id="capa-flores" aria-hidden="true"><div class="foto"><picture><source type="image/avif" data-srcset="assets/flores-arriba.avif"><img data-src="assets/flores-arriba.webp" alt="" width="1104" height="760"></picture><picture><source type="image/avif" data-srcset="assets/flores-abajo.avif"><img data-src="assets/flores-abajo.webp" class="abajo" alt="" width="1104" height="536"></picture></div></div>
 <div class="capa" id="estrellas" aria-hidden="true"></div>
 
 <!-- VENTANAS -->
 <div class="portal" id="p-fecha" role="dialog" aria-modal="true" aria-labelledby="t-fecha"><div class="carta">
   <button class="cerrar" type="button" aria-label="Cerrar"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 3l14 14M17 3 3 17"/></svg></button>
-  <div class="carta-in"><img class="flor" src="assets/flores-arriba.webp" alt="">
+  <div class="carta-in"><picture><source type="image/avif" data-srcset="assets/flores-arriba.avif"><img data-src="assets/flores-arriba.webp" class="flor" alt=""></picture>
     <h2 class="brilla escribe" id="t-fecha">Fecha y hora</h2>
     <div class="bloque"><p class="v">Viernes 29 de enero de 2027</p></div>
     <div class="bloque"><p class="v">6:30 p.m.</p><p>Te esperamos puntual</p></div>
@@ -360,7 +399,7 @@ h2.brilla{text-wrap:balance;font-size:clamp(3rem,13.4vw,4.4rem)}
 
 <div class="portal" id="p-lugar" role="dialog" aria-modal="true" aria-labelledby="t-lugar"><div class="carta">
   <button class="cerrar" type="button" aria-label="Cerrar"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 3l14 14M17 3 3 17"/></svg></button>
-  <div class="carta-in"><img class="flor" src="assets/flores-arriba.webp" alt="">
+  <div class="carta-in"><picture><source type="image/avif" data-srcset="assets/flores-arriba.avif"><img data-src="assets/flores-arriba.webp" class="flor" alt=""></picture>
     <h2 class="brilla escribe" id="t-lugar">Cómo llegar</h2>
     <div class="bloque"><p class="v">Bárbaro Campestre</p><p>Sector Sajonia</p></div>
     <p class="tip">Por ser una noche en sector campestre, te sugerimos llevar un abrigo.</p>
@@ -369,7 +408,7 @@ h2.brilla{text-wrap:balance;font-size:clamp(3rem,13.4vw,4.4rem)}
 
 <div class="portal" id="p-adultos" role="dialog" aria-modal="true" aria-labelledby="t-adultos"><div class="carta">
   <button class="cerrar" type="button" aria-label="Cerrar"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 3l14 14M17 3 3 17"/></svg></button>
-  <div class="carta-in"><img class="flor" src="assets/flores-arriba.webp" alt="">
+  <div class="carta-in"><picture><source type="image/avif" data-srcset="assets/flores-arriba.avif"><img data-src="assets/flores-arriba.webp" class="flor" alt=""></picture>
     <h2 class="brilla escribe" id="t-adultos">Vestuario adultos</h2>
     <p class="v">Formal</p>
     <p class="bloque">Para que nuestra noche sea más especial, te invitamos a inspirarte en nuestra paleta de colores sugerida:</p>
@@ -394,7 +433,7 @@ h2.brilla{text-wrap:balance;font-size:clamp(3rem,13.4vw,4.4rem)}
 
 <div class="portal" id="p-jovenes" role="dialog" aria-modal="true" aria-labelledby="t-jovenes"><div class="carta">
   <button class="cerrar" type="button" aria-label="Cerrar"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 3l14 14M17 3 3 17"/></svg></button>
-  <div class="carta-in"><img class="flor" src="assets/flores-arriba.webp" alt="">
+  <div class="carta-in"><picture><source type="image/avif" data-srcset="assets/flores-arriba.avif"><img data-src="assets/flores-arriba.webp" class="flor" alt=""></picture>
     <h2 class="brilla escribe" id="t-jovenes">Vestuario jóvenes</h2>
     <div class="bloque"><p class="label">Mujeres</p><p class="v">Vestido negro corto</p></div>
     <div class="bloque"><p class="label">Hombres</p><p class="v">Camisa y pantalón negro</p></div>
@@ -402,7 +441,7 @@ h2.brilla{text-wrap:balance;font-size:clamp(3rem,13.4vw,4.4rem)}
 
 <div class="portal" id="p-rsvp" role="dialog" aria-modal="true" aria-labelledby="t-rsvp"><div class="carta">
   <button class="cerrar" type="button" aria-label="Cerrar"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 3l14 14M17 3 3 17"/></svg></button>
-  <div class="carta-in"><img class="flor" src="assets/flores-arriba.webp" alt="">
+  <div class="carta-in"><picture><source type="image/avif" data-srcset="assets/flores-arriba.avif"><img data-src="assets/flores-arriba.webp" class="flor" alt=""></picture>
     <h2 class="brilla escribe" id="t-rsvp">¿Me acompañas?</h2>
     <p class="bloque">Confirma tu asistencia para que esta noche sea perfecta.</p>
     <a class="btn" id="rsvp" target="_blank" rel="noopener" href="#">Confirmar por WhatsApp</a>
@@ -417,6 +456,7 @@ const RSVP_PHONE = "";
 const EVENT_START = new Date("2027-01-29T18:30:00-05:00");
 
 const QUIETO = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const Pendientes = []; // imágenes de la tarjeta que se piden después del sobre y el video
 
 /* ====== Textos y tarjetas que entran ====== */
 document.querySelectorAll('.palabras').forEach(p => {
@@ -520,7 +560,7 @@ const Flores = (function(){
   }
   const PETALOS = [petalo('#F1F3F8','#C3C9D7','#8088A0'), petalo('#FFFFFF','#DDE1EA','#A3AABD'), hoja('#EEF1F6','#B4BBCB','#7F879E'), hoja('#FFFFFF','#CBD0DD','#98A0B5')];
   const ESTRELLAS = [estrella('138,146,170'), estrella('164,171,192'), estrella('186,193,210'), estrella('150,158,180'), estrella('214,164,52')];
-  const ROSAS = [1,2,3].map(n => { const i = new Image(); i.src = `assets/rosa-plata-${n}.webp`; return i; });
+  const ROSAS = [1,2,3].map(n => { const i = new Image(); i.dataset.src = `assets/rosa-plata-${n}.webp`; Pendientes.push(i); return i; });
 
   const fondo = $('caida'), frente = $('rafaga'), xf = fondo.getContext('2d'), xr = frente.getContext('2d');
   let W, H, lluvia = [], golpe = [], anda = false, antes = 0;
@@ -538,9 +578,9 @@ const Flores = (function(){
     p.g = azar(0,6.28); p.vg = azar(-1,1) * (p.rosa ? .5 : 1); p.vol = azar(.8,1.9) * (QUIETO ? .4 : 1); return p;
   }
   function pinta(x, img, px, py, tam, giro, sx, alfa){
-    if(img.complete === false || alfa <= 0) return;
+    if(img.complete === false || img.naturalWidth === 0 || alfa <= 0) return;
     x.save(); x.globalAlpha = alfa; x.translate(px*DPR, py*DPR); x.rotate(giro); x.scale(sx, 1);
-    const w = tam*DPR, h = w*img.height/img.width; x.drawImage(img, -w/2, -h/2, w, h); x.restore();
+    const w = tam*DPR, h = w*(img.naturalHeight || img.height)/(img.naturalWidth || img.width); x.drawImage(img, -w/2, -h/2, w, h); x.restore();
   }
   function cuadro(ahora){
     if(!anda) return;
@@ -583,7 +623,8 @@ const Flores = (function(){
         vx: azar(-40,50), vy: azar(-70,10), peso: 70, t: luz ? azar(12,30) : azar(12,18), g: luz ? 0 : azar(0,6.28), vg: luz ? 0 : azar(-2,2), fase: azar(0,6.28), edad: 0, vida: azar(.8,1.6)});
     }, 55);
   }
-  function marcha(){ const quiere = !document.hidden; if(quiere && !anda){ anda = true; antes = performance.now(); requestAnimationFrame(cuadro); } else if(!quiere) anda = false; }
+  let permiso = false; // nada se anima hasta que se abre el sobre
+  function marcha(){ const quiere = permiso && !document.hidden; if(quiere && !anda){ anda = true; antes = performance.now(); requestAnimationFrame(cuadro); } else if(!quiere) anda = false; }
   medir();
   lluvia = Array.from({length: (W < 480 ? 20 : 28) * (QUIETO ? .5 : 1)}, () => caer({}, true));
 
@@ -599,16 +640,18 @@ const Flores = (function(){
   }
   let anchoPrevio = innerWidth;
   addEventListener('resize', () => { const cambio = innerWidth !== anchoPrevio; anchoPrevio = innerWidth; medir(); if(cambio) lluvia.forEach(p => caer(p, true)); });
-  document.addEventListener('visibilitychange', marcha); marcha();
-  return {rafaga, estela};
+  document.addEventListener('visibilitychange', marcha);
+  function arrancar(){ permiso = true; medir(); lluvia.forEach(p => caer(p, true)); marcha(); }
+  return {rafaga, estela, arrancar};
 })();
 
 /* portada: se escribe el 15, luego el nombre con su ráfaga, luego los datos */
-addEventListener('load', () => (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => {
+function arrancarTarjeta(){
+  Flores.arrancar(); dispatchEvent(new Event('resize'));
   [150, 450, 750, 1500, 2850, 3200, 3700].forEach((ms, i) => portada[i] && setTimeout(entrar, ms, portada[i]));
   setTimeout(() => { if(scrollY < innerHeight*.4) Flores.rafaga(innerWidth/2, innerHeight*.5, 56, 1.1); }, 2700);
   vigilar();
-}));
+}
 new IntersectionObserver((es, o) => es.forEach(e => { if(e.isIntersecting){ o.disconnect(); const r = e.target.getBoundingClientRect(); Flores.rafaga(innerWidth/2, r.top + r.height/2, 50, 1); } }), {threshold:.6}).observe(document.querySelector('.firma'));
 
 /* ====== Ventanas ====== */
@@ -644,6 +687,70 @@ new IntersectionObserver((es, o) => es.forEach(e => { if(e.isIntersecting){ o.di
       e.preventDefault(); f[(i + (e.shiftKey ? -1 : 1) + f.length) % f.length].focus();
     }
   });
+})();
+
+/* ====== Entrada: sobre → video → tarjeta ====== */
+(function(){
+  const html = document.documentElement, intro = $('intro'), video = $('video'), sobre = $('sobre'), VIDEO = 'assets/intro.mp4';
+  const corte = new AbortController(), ahorro = navigator.connection && (navigator.connection.saveData || /2g/.test(navigator.connection.effectiveType || ''));
+  let tocado = false, listo = false, abierta = false, pedida = null, direccion = null;
+  if('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  $('contenido').inert = true;
+
+  // 3.º la tarjeta: se pide cuando el video ya llegó
+  function traerTarjeta(){
+    if(pedida) return pedida;
+    html.classList.remove('guardada');
+    document.querySelectorAll('source[data-srcset]').forEach(s => { s.srcset = s.dataset.srcset; });
+    const fotos = [...document.querySelectorAll('img[data-src]'), ...Pendientes];
+    fotos.forEach(i => { i.src = i.dataset.src; });
+    const principales = [...document.querySelectorAll('.foto img')].map(i => i.decode().catch(() => {}));
+    return pedida = Promise.all([...principales, document.fonts ? document.fonts.ready : 0]);
+  }
+  // 2.º el video completo, mientras el invitado mira el sobre: al tocar arranca sin esperar
+  async function traerVideo(){
+    if(tocado || ahorro) return;
+    try{
+      const r = await fetch(VIDEO, {signal:corte.signal}); if(!r.ok) throw 0;
+      const b = await r.blob(); if(tocado) return;
+      direccion = URL.createObjectURL(b); video.preload = 'auto'; video.src = direccion; video.load(); listo = true;
+    }catch(e){}
+    if(!tocado) traerTarjeta();
+  }
+  // 1.º el sobre
+  const visto = sobre.complete ? Promise.resolve() : new Promise(ok => { sobre.onload = sobre.onerror = ok; });
+  visto.then(() => setTimeout(traerVideo, 60));
+
+  async function tocar(){
+    if(tocado) return; tocado = true;
+    intro.classList.add('tocado'); $('tocar').disabled = true;
+    // si el video no alcanzó a llegar, se reproduce a medida que baja
+    if(!listo){ corte.abort(); video.src = VIDEO; }
+    setTimeout(traerTarjeta, listo ? 0 : 2500);
+    const aviso = setTimeout(() => { $('espera').hidden = false; }, 500);
+    setTimeout(() => { if(!abierta) $('saltar').hidden = false; }, 1500);
+    video.addEventListener('playing', () => { clearTimeout(aviso); $('espera').hidden = true; intro.classList.add('corre'); }, {once:true});
+    video.addEventListener('ended', abrir); video.addEventListener('error', abrir);
+    video.addEventListener('timeupdate', () => { if(video.duration && video.duration - video.currentTime < .3) abrir(); });
+    // si se queda pegado (sin señal), la tarjeta se abre igual
+    let punto = -1, quieto = 0;
+    const guardia = setInterval(() => {
+      if(abierta) return clearInterval(guardia); if(document.hidden) return;
+      quieto = video.currentTime === punto ? quieto + 1 : 0; punto = video.currentTime; if(quieto >= 8) abrir();
+    }, 1000);
+    try{ await video.play(); }
+    catch(e){ if(abierta || document.hidden) return; video.muted = true; video.play().catch(abrir); }
+  }
+  async function abrir(){
+    if(abierta) return; abierta = true;
+    await Promise.race([traerTarjeta(), new Promise(ok => setTimeout(ok, 5000))]);
+    scrollTo({top:0, behavior:'instant'});
+    html.classList.remove('intro-on'); $('contenido').inert = false;
+    intro.classList.add('sale'); arrancarTarjeta();
+    setTimeout(() => { video.pause(); video.removeAttribute('src'); video.load(); if(direccion) URL.revokeObjectURL(direccion); intro.remove(); }, 1250);
+  }
+  intro.addEventListener('click', e => { if(e.target.id === 'saltar'){ e.target.hidden = true; abrir(); } else tocar(); });
+  document.addEventListener('visibilitychange', () => { if(!tocado || abierta) return; if(document.hidden) video.pause(); else video.play().catch(() => {}); });
 })();
 
 /* ====== RSVP WhatsApp ====== */
