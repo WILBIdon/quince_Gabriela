@@ -166,6 +166,8 @@ h2.brilla{text-wrap:balance;font-size:clamp(3rem,13.4vw,4.4rem)}
 .avoid .no span::after{content:"";position:absolute;left:-3px;right:-3px;top:50%;height:2px;background:#b3261e;transform:rotate(-40deg)}
 .tip{margin-top:18px;font-style:italic;color:var(--rose-d)}
 
+.glint.dorado{stroke:#C9922B;color:#FFF3D2}
+
 /* ========= ENTRADAS ========= */
 .rv{opacity:0;transform:translateY(46px) scale(.9)}
 .rv.izq{transform:translateX(-90px) rotate(-6deg)}
@@ -235,7 +237,7 @@ h2.brilla{text-wrap:balance;font-size:clamp(3rem,13.4vw,4.4rem)}
       <ellipse cx="172" cy="14" rx="9" ry="3.6" transform="rotate(25 172 14)"/><ellipse cx="172" cy="26" rx="9" ry="3.6" transform="rotate(-25 172 26)"/>
       <ellipse cx="196" cy="15" rx="8" ry="3.2" transform="rotate(25 196 15)"/><ellipse cx="196" cy="25" rx="8" ry="3.2" transform="rotate(-25 196 25)"/>
     </g>
-    <rect x="114" y="14" width="12" height="12" transform="rotate(45 120 20)" fill="#E4E8F0" stroke="#7E869C"/>
+    <rect x="114" y="14" width="12" height="12" transform="rotate(45 120 20)" fill="#EBCB82" stroke="#B98A2E"/>
   </symbol>
   <symbol id="spark" viewBox="0 0 24 24">
     <path d="M12 0C12.8 7 13 10.2 24 12C13 13.8 12.8 17 12 24C11.2 17 11 13.8 0 12C11 10.2 11.2 7 12 0Z" fill="currentColor"/>
@@ -254,9 +256,9 @@ h2.brilla{text-wrap:balance;font-size:clamp(3rem,13.4vw,4.4rem)}
     <div class="nombre">
       <h1 class="brilla escribe">Gabriela</h1>
       <svg class="glint" style="top:6%;left:2%" aria-hidden="true"><use href="#spark"/></svg>
-      <svg class="glint" style="top:2%;right:14%;animation-delay:1.5s" aria-hidden="true"><use href="#spark"/></svg>
+      <svg class="glint dorado" style="top:2%;right:14%;animation-delay:1.5s" aria-hidden="true"><use href="#spark"/></svg>
       <svg class="glint" style="bottom:20%;right:0;animation-delay:2.7s" aria-hidden="true"><use href="#spark"/></svg>
-      <svg class="glint" style="bottom:10%;left:34%;animation-delay:3.6s" aria-hidden="true"><use href="#spark"/></svg>
+      <svg class="glint dorado" style="bottom:10%;left:34%;animation-delay:3.6s" aria-hidden="true"><use href="#spark"/></svg>
     </div>
     <p class="surname rv">Vásquez Sánchez</p>
     <p class="date rv">29 de enero de 2027</p>
@@ -492,7 +494,7 @@ const Flores = (function(){
     return c;
   }
   const PETALOS = [petalo('#F1F3F8','#C3C9D7','#8088A0'), petalo('#FFFFFF','#DDE1EA','#A3AABD'), hoja('#EEF1F6','#B4BBCB','#7F879E'), hoja('#FFFFFF','#CBD0DD','#98A0B5')];
-  const ESTRELLAS = [estrella('138,146,170'), estrella('164,171,192'), estrella('186,193,210')];
+  const ESTRELLAS = [estrella('138,146,170'), estrella('164,171,192'), estrella('186,193,210'), estrella('150,158,180'), estrella('214,164,52')];
   const ROSAS = [1,2,3].map(n => { const i = new Image(); i.src = `assets/rosa-plata-${n}.webp`; return i; });
 
   const fondo = $('caida'), frente = $('rafaga'), xf = fondo.getContext('2d'), xr = frente.getContext('2d');
