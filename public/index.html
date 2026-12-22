@@ -62,13 +62,15 @@ h2.script{font-size:clamp(3rem,12.5vw,4.1rem);color:var(--rose-d)}
 @media (max-height:700px){.hint{display:none}}
 
 /* ========= FRASE ========= */
-.quote{background:var(--ivory)}
+.quote{background:var(--ivory);padding-top:0;padding-bottom:0}
+.quote .wrap{padding-top:var(--s3);padding-bottom:var(--s4)}
 .quote .script.lead{font-size:clamp(2.9rem,12vw,3.9rem);color:var(--rose-d)}
 .quote .txt{font-size:1.3rem;font-style:italic;color:var(--ink)}
 .quote .sign{margin-top:var(--s3);font-family:var(--script);font-size:2.7rem;color:var(--rose-d)}
 
 /* ========= PADRES + CUENTA ========= */
-.family{background:linear-gradient(180deg,var(--blush),#f7e9ec)}
+.family{background:linear-gradient(180deg,var(--blush),#f7e9ec);padding-top:0;padding-bottom:0}
+.family .wrap{padding-top:var(--s3);padding-bottom:var(--s4)}
 .family .grid{display:grid;grid-template-columns:1fr 1fr;gap:var(--s3);margin-top:var(--s2)}
 .family .who{font-size:1.55rem;font-weight:500;color:var(--mauve);line-height:1.2;margin-top:6px}
 .family .count-title{margin-top:var(--s6)}
@@ -78,11 +80,11 @@ h2.script{font-size:clamp(3rem,12.5vw,4.1rem);color:var(--rose-d)}
 .cd small{display:block;margin-top:6px;font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;color:var(--steel);font-weight:600}
 
 /* ========= DETALLES ========= */
-.details{background:var(--ivory);padding-top:0}
+.details{background:var(--ivory);padding-top:0;padding-bottom:0}
 .garland{display:block;width:calc(100% + 48px);max-width:none;margin-left:-24px;height:auto;pointer-events:none;user-select:none}
 .garland.top{-webkit-mask-image:linear-gradient(to bottom,#000 72%,transparent 100%);mask-image:linear-gradient(to bottom,#000 72%,transparent 100%);margin-bottom:-50px}
 .garland.bottom{-webkit-mask-image:linear-gradient(to top,#000 72%,transparent 100%);mask-image:linear-gradient(to top,#000 72%,transparent 100%)}
-.details .wrap{position:relative;padding-top:var(--s3)}
+.details .wrap{position:relative;padding-top:var(--s3);padding-bottom:var(--s4)}
 .ticket{margin-top:var(--s3);padding:var(--s2) var(--s3);background:rgba(255,255,255,.78);border:1px solid var(--silver-2);border-radius:24px;box-shadow:0 14px 44px rgba(169,74,99,.14);position:relative}
 .ticket::after{content:"";position:absolute;inset:6px;border:1px solid rgba(201,204,214,.75);border-radius:19px;pointer-events:none}
 .row{padding:var(--s3) 0}
@@ -97,7 +99,8 @@ h2.script{font-size:clamp(3rem,12.5vw,4.1rem);color:var(--rose-d)}
 .btn:focus-visible{outline:3px solid var(--blush-2);outline-offset:3px}
 
 /* ========= VESTUARIO ========= */
-.dress{background:linear-gradient(180deg,var(--ivory),var(--blush) 100%)}
+.dress{background:linear-gradient(180deg,var(--ivory),var(--blush) 100%);padding-top:0;padding-bottom:0}
+.dress .wrap{padding-top:var(--s3);padding-bottom:var(--s4)}
 .box{margin-top:var(--s3);padding:var(--s5) var(--s3);background:rgba(255,255,255,.86);border-radius:26px;border:1px solid var(--silver-2);box-shadow:0 14px 44px rgba(91,45,64,.1)}
 .box h3{font-size:.85rem;letter-spacing:.38em;text-transform:uppercase;color:var(--steel);font-weight:600;padding-left:.38em}
 .box .formal{font-family:var(--script);font-size:3.8rem;color:var(--rose-d);line-height:1.1;margin:4px 0 var(--s2)}
@@ -116,13 +119,14 @@ h2.script{font-size:clamp(3rem,12.5vw,4.1rem);color:var(--rose-d)}
 .young p{font-size:1.3rem;color:var(--mauve);font-weight:500}
 
 /* ========= RSVP + CIERRE ========= */
-.rsvp{background:var(--blush);padding-bottom:0}
+.rsvp{background:var(--blush);padding-top:0;padding-bottom:0}
+.rsvp .wrap{padding-top:var(--s3)}
 .rsvp .closing{margin-left:0}
 .rsvp .wrap p{margin-top:var(--s2)}
 .closing{margin-top:var(--s5);position:relative}
 .closing .sign{position:absolute;left:0;right:0;top:0;text-align:center}
-.closing .sign .script{font-size:clamp(3.4rem,15vw,4.8rem);color:var(--rose-d)}
-.closing .sign p{font-size:.78rem;letter-spacing:.34em;text-transform:uppercase;color:var(--mauve);font-weight:600;margin-top:4px;padding-left:.34em}
+.closing .sign .script{font-size:clamp(3.4rem,15vw,4.8rem);color:var(--rose-d);text-shadow:0 0 14px rgba(248,244,241,.95),0 0 28px rgba(248,244,241,.8)}
+.closing .sign p{font-size:.78rem;letter-spacing:.34em;text-transform:uppercase;color:var(--mauve);font-weight:600;margin-top:4px;padding-left:.34em;text-shadow:0 0 10px rgba(248,244,241,.95)}
 .closing .garland.bottom{margin-top:var(--s5)}
 .rsvp .garland.bottom{-webkit-mask-image:linear-gradient(to top,#000 70%,transparent 100%)}
 
@@ -203,6 +207,7 @@ h2.script{font-size:clamp(3rem,12.5vw,4.1rem);color:var(--rose-d)}
 
 <!-- FRASE -->
 <section class="quote">
+  <img class="garland top" src="assets/top.webp" alt="" width="1080" height="857" decoding="async">
   <svg class="spark sm" style="top:14%;left:9%;animation-delay:.2s;animation-duration:6.2s" aria-hidden="true"><use href="#spark"/></svg>
   <svg class="spark gold" style="top:10%;right:10%;animation-delay:1.4s;animation-duration:7.8s" aria-hidden="true"><use href="#spark"/></svg>
   <svg class="spark silver lg" style="bottom:12%;right:14%;animation-delay:.8s;animation-duration:5.6s" aria-hidden="true"><use href="#spark"/></svg>
@@ -212,10 +217,12 @@ h2.script{font-size:clamp(3rem,12.5vw,4.1rem);color:var(--rose-d)}
     <p class="txt rv d1">“Hay momentos en la vida que son especiales por sí solos, pero compartirlos con las personas que amamos los hace inolvidables. Con la bendición de Dios y de mis padres, Iván Vásquez y Catalina Sánchez, quiero invitarte a celebrar mis 15 años. ¡Tu presencia será el mejor regalo en esta noche mágica!”</p>
     <p class="sign rv d2">Gabriela</p>
   </div>
+  <img class="garland bottom" src="assets/bottom.webp" alt="" width="1080" height="504" decoding="async">
 </section>
 
 <!-- PADRES + CUENTA REGRESIVA -->
 <section class="family">
+  <img class="garland top" src="assets/top.webp" alt="" width="1080" height="857" decoding="async">
   <svg class="spark silver" style="top:8%;left:12%;animation-delay:.5s;animation-duration:7.1s" aria-hidden="true"><use href="#spark"/></svg>
   <svg class="spark gold sm" style="top:30%;right:8%;animation-delay:1.8s;animation-duration:8.4s" aria-hidden="true"><use href="#spark"/></svg>
   <svg class="spark lg" style="bottom:8%;left:8%;animation-delay:1.1s;animation-duration:6.8s" aria-hidden="true"><use href="#spark"/></svg>
@@ -234,6 +241,7 @@ h2.script{font-size:clamp(3rem,12.5vw,4.1rem);color:var(--rose-d)}
       <div class="rv d4"><b id="s">--</b><small>Seg</small></div>
     </div>
   </div>
+  <img class="garland bottom" src="assets/bottom.webp" alt="" width="1080" height="504" decoding="async">
 </section>
 
 <!-- DETALLES -->
@@ -251,10 +259,12 @@ h2.script{font-size:clamp(3rem,12.5vw,4.1rem);color:var(--rose-d)}
       <button class="btn ghost" id="addCal" type="button">Agendar fecha</button>
     </div>
   </div>
+  <img class="garland bottom" src="assets/bottom.webp" alt="" width="1080" height="504" decoding="async">
 </section>
 
 <!-- VESTUARIO -->
 <section class="dress">
+  <img class="garland top" src="assets/top.webp" alt="" width="1080" height="857" decoding="async">
   <svg class="spark gold" style="top:3.5%;right:9%;animation-delay:.3s;animation-duration:5.9s" aria-hidden="true"><use href="#spark"/></svg>
   <svg class="spark silver sm" style="top:4%;left:8%;animation-delay:1.6s;animation-duration:7.4s" aria-hidden="true"><use href="#spark"/></svg>
   <div class="wrap">
@@ -290,10 +300,12 @@ h2.script{font-size:clamp(3rem,12.5vw,4.1rem);color:var(--rose-d)}
       </div>
     </div>
   </div>
+  <img class="garland bottom" src="assets/bottom.webp" alt="" width="1080" height="504" decoding="async">
 </section>
 
 <!-- RSVP + CIERRE -->
 <section class="rsvp">
+  <img class="garland top" src="assets/top.webp" alt="" width="1080" height="857" decoding="async">
   <svg class="spark silver" style="top:10%;left:10%;animation-delay:.6s;animation-duration:8.1s" aria-hidden="true"><use href="#spark"/></svg>
   <svg class="spark gold sm" style="top:14%;right:11%;animation-delay:1.9s;animation-duration:6.5s" aria-hidden="true"><use href="#spark"/></svg>
   <div class="wrap">
@@ -305,7 +317,7 @@ h2.script{font-size:clamp(3rem,12.5vw,4.1rem);color:var(--rose-d)}
   </div>
   <div class="closing">
     <div class="sign rv"><div class="script">Gabriela</div><p>15 años · 29 · 01 · 2027</p></div>
-    <img class="garland bottom" src="assets/bottom.webp" alt="" width="1080" height="504" decoding="async" style="margin-top:175px">
+    <img class="garland bottom" src="assets/bottom.webp" alt="" width="1080" height="504" decoding="async" style="margin-top:30px">
   </div>
 </section>
 
