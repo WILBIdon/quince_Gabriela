@@ -82,7 +82,8 @@ h2.script{font-size:clamp(3rem,12.5vw,4.1rem);color:var(--rose-d)}
 /* ========= DETALLES ========= */
 .details{background:var(--ivory);padding-top:0;padding-bottom:0}
 .garland{display:block;width:calc(100% + 48px);max-width:none;margin-left:-24px;height:auto;pointer-events:none;user-select:none}
-.garland.top{-webkit-mask-image:linear-gradient(to bottom,#000 72%,transparent 100%);mask-image:linear-gradient(to bottom,#000 72%,transparent 100%);margin-bottom:-50px}
+.garland.top{-webkit-mask-image:linear-gradient(to bottom,transparent 0%,#000 14%,#000 72%,transparent 100%);mask-image:linear-gradient(to bottom,transparent 0%,#000 14%,#000 72%,transparent 100%);margin-bottom:-50px}
+section + section > .garland.top:first-child{margin-top:-72px}
 .garland.bottom{-webkit-mask-image:linear-gradient(to top,#000 72%,transparent 100%);mask-image:linear-gradient(to top,#000 72%,transparent 100%)}
 .details .wrap{position:relative;padding-top:var(--s3);padding-bottom:var(--s4)}
 .ticket{margin-top:var(--s3);padding:var(--s2) var(--s3);background:rgba(255,255,255,.78);border:1px solid var(--silver-2);border-radius:24px;box-shadow:0 14px 44px rgba(169,74,99,.14);position:relative}
