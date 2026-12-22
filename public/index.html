@@ -42,8 +42,9 @@ h2.script{font-size:clamp(3rem,12.5vw,4.1rem);color:var(--rose-d)}
 
 /* ========= HERO ========= */
 .hero{position:relative;height:min(100svh,1000px);min-height:600px;background:url(assets/hero.webp) center/cover no-repeat;overflow:hidden}
-.hero canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.hero .hero-in{position:absolute;left:0;right:0;top:27%;bottom:25%;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:0 9%;text-align:center}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:16%;background:linear-gradient(to bottom,rgba(248,244,241,0) 0%,var(--ivory) 100%);pointer-events:none;z-index:1}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.hero .hero-in{position:absolute;left:0;right:0;top:27%;bottom:25%;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:0 9%;text-align:center;z-index:2}
 .hero .eyebrow{font-size:.78rem;letter-spacing:.42em;text-transform:uppercase;font-weight:600;color:var(--mauve);padding-left:.42em}
 .xv{font-size:min(40vw,19svh,10.5rem);line-height:1;letter-spacing:.02em;margin:0;
   background:linear-gradient(100deg,#5f6577 0%,#8f95a8 18%,#5f6577 36%,#5f6577 55%,#9aa0b2 72%,#5f6577 100%);background-size:220% 100%;
@@ -54,7 +55,7 @@ h2.script{font-size:clamp(3rem,12.5vw,4.1rem);color:var(--rose-d)}
 .hero .date{display:flex;align-items:center;gap:12px;margin-top:var(--s3);font-size:1.02rem;letter-spacing:.2em;text-transform:uppercase;font-weight:600;color:var(--mauve)}
 .hero .date::before,.hero .date::after{content:"";width:34px;height:1px;background:linear-gradient(90deg,transparent,var(--silver-3))}
 .hero .date::after{transform:scaleX(-1)}
-.hint{position:absolute;left:0;right:0;bottom:23%;text-align:center;font-size:.66rem;letter-spacing:.32em;text-transform:uppercase;color:var(--steel);font-weight:600}
+.hint{position:absolute;left:0;right:0;bottom:23%;text-align:center;font-size:.66rem;letter-spacing:.32em;text-transform:uppercase;color:var(--steel);font-weight:600;z-index:2}
 .hint i{display:block;width:1px;height:26px;margin:8px auto 0;background:linear-gradient(var(--steel),transparent);animation:drop 2.2s ease-in-out infinite}
 @keyframes drop{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
 @media (max-height:700px){.hint{display:none}}
