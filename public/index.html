@@ -192,6 +192,12 @@ h2.brilla{text-wrap:balance;font-size:clamp(3rem,13.4vw,4.4rem)}
 :focus-visible{outline:3px solid var(--rose-d);outline-offset:3px}
 
 /* ========= CIERRE ========= */
+.sobres{padding-top:88px}
+.sobres .wrap{position:relative}
+.sobres .wrap::before{content:"";position:absolute;z-index:-1;inset:-12% -14%;background:radial-gradient(closest-side,rgba(252,247,244,.92) 45%,rgba(252,247,244,0))}
+.sobre-ico{display:block;width:64px;height:64px;margin:0 auto 2px;fill:none;stroke:var(--steel);stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
+.sobre-ico .cora{fill:var(--rose-d);stroke:none}
+.sobres .resumen{margin-top:12px}
 .cierre{padding-top:96px;padding-bottom:calc(var(--alto-foto)*.215)}
 .cierre .firma{position:relative;display:inline-block}
 .cierre .firma .brilla{font-size:clamp(4.6rem,23vw,7.4rem)}
@@ -408,7 +414,15 @@ h2.brilla{text-wrap:balance;font-size:clamp(3rem,13.4vw,4.4rem)}
       <button class="abre" type="button" data-portal="p-jovenes" aria-haspopup="dialog"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M14 5v5c0 3 1.500 5 2 8L8 33c7 3 17 3 24 0l-8-15c.5-3 2-5 2-8V5M14 9c3 3 9 3 12 0M16 18h8"/></svg>Vestuario jóvenes</button>
     </div>
     <div class="rv"><button class="abre principal" type="button" data-portal="p-rsvp" aria-haspopup="dialog"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="4" y="9" width="32" height="23" rx="3"/><path d="m5 11 15 12 15-12"/></svg>Confirmar asistencia</button></div>
-    <p class="plazo rv">Por favor, confirmar antes del <b>29 de diciembre</b></p>
+    <p class="plazo rv">Por favor, confirmar antes del <b>18 de enero</b></p>
+  </div>
+</section>
+
+<section class="sobres">
+  <div class="wrap">
+    <svg class="sobre-ico rv" viewBox="0 0 40 40" aria-hidden="true"><rect x="4" y="9" width="32" height="23" rx="3"/><path d="m5 11 15 12 15-12"/><path class="cora" d="M20 30c-4-3-5.500-4.600-5.500-6.400a2.700 2.700 0 0 1 5.500-.8 2.700 2.700 0 0 1 5.500.8c0 1.800-1.500 3.400-5.500 6.400z"/></svg>
+    <h2 class="brilla escribe">Lluvia de sobres</h2>
+    <p class="resumen gr palabras">Tu presencia es el mejor regalo</p>
   </div>
 </section>
 
