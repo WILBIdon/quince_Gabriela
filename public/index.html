@@ -168,22 +168,25 @@ h2.brilla{text-wrap:balance;font-size:clamp(3rem,13.4vw,4.4rem)}
 .plazo b{font-weight:600;color:var(--rose-d);white-space:nowrap}
 .botones{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px}
 .abre{
-  position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:124px;padding:16px 8px;
-  border-radius:20px;border:1px solid var(--plata);background:linear-gradient(160deg,rgba(255,253,251,.95),rgba(249,228,233,.93));
-  color:var(--rose-d);font-family:var(--serif);font-size:1.32rem;font-weight:600;line-height:1.1;cursor:pointer;-webkit-tap-highlight-color:transparent;
+  position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;min-height:148px;padding:18px 10px 16px;
+  border-radius:24px;border:1px solid var(--plata);background:linear-gradient(160deg,rgba(255,253,251,.95),rgba(249,228,233,.93));
+  color:var(--rose-d);font-family:var(--serif);font-size:1.26rem;font-weight:700;line-height:1.1;text-wrap:balance;cursor:pointer;-webkit-tap-highlight-color:transparent;
   box-shadow:0 10px 26px rgba(154,59,86,.18);transition:transform .3s var(--suave),box-shadow .3s;animation:respira 5.2s ease-in-out infinite;
 }
-.abre:nth-child(2){animation-delay:1.3s}.abre:nth-child(3){animation-delay:2.6s}.abre:nth-child(4){animation-delay:3.9s}
+.abre:nth-child(2){animation-delay:1.3s}.abre:nth-child(3){animation-delay:2.6s}.abre:nth-child(4){animation-delay:3.9s}.abre:nth-child(5){animation-delay:.7s}
 @keyframes respira{0%,100%{box-shadow:0 10px 26px rgba(154,59,86,.18),0 0 0 0 rgba(176,184,206,0)}50%{box-shadow:0 10px 30px rgba(154,59,86,.26),0 0 24px 5px rgba(176,184,206,.75)}}
-.abre svg{width:38px;height:38px;fill:none;stroke:var(--plata-o);stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.abre:not(.principal)::before{content:"";position:absolute;inset:5px;border-radius:19px;border:1px solid rgba(176,184,206,.55);pointer-events:none}
+.abre svg{flex:none;width:62px;height:62px;padding:12px;border-radius:50%;background:radial-gradient(circle at 35% 28%,#fff 30%,#F9E1E7);box-shadow:0 0 0 1px var(--plata),0 0 0 5px rgba(255,255,255,.75),0 6px 14px 3px rgba(154,59,86,.2);fill:none;stroke:var(--plata-o);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.abre svg .ac{fill:var(--rose-d);stroke:none}
+.abre.ancho{grid-column:1/-1;flex-direction:row;gap:18px;min-height:98px;font-size:1.42rem}
 .abre:active{transform:scale(.95)}
 .btn,.abre.principal{
   position:relative;overflow:hidden;display:inline-flex;flex-direction:row;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 26px;border-radius:999px;border:0;
   font-family:var(--serif);font-size:1.3rem;font-weight:600;line-height:1.1;text-decoration:none;color:#fff;cursor:pointer;
   background:linear-gradient(135deg,#C4607D,#8C2F4B);box-shadow:0 10px 26px rgba(140,47,75,.36);transition:transform .3s var(--suave)
 }
-.abre.principal{display:flex;width:100%;min-height:64px;margin-top:16px;font-size:1.45rem;animation:none}
-.abre.principal svg{stroke:#EEF1F7;width:26px;height:26px}
+.abre.principal{grid-column:1/-1;display:flex;width:100%;min-height:68px;margin-top:2px;padding:0 14px;font-size:1.45rem;white-space:nowrap;animation:none}
+.abre.principal svg{stroke:#fff;width:30px;height:30px;padding:0;background:none;box-shadow:none;stroke-width:2.2}
 .btn::after,.abre.principal::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,transparent,rgba(232,236,245,.65),transparent);transform:skewX(-18deg);animation:pasa 4.8s ease-in-out infinite}
 @keyframes pasa{0%,55%{left:-60%}85%,100%{left:130%}}
 .btn.ghost{background:#fff;color:var(--rose-d);box-shadow:inset 0 0 0 1px var(--rose-d)}
@@ -192,12 +195,6 @@ h2.brilla{text-wrap:balance;font-size:clamp(3rem,13.4vw,4.4rem)}
 :focus-visible{outline:3px solid var(--rose-d);outline-offset:3px}
 
 /* ========= CIERRE ========= */
-.sobres{padding-top:88px}
-.sobres .wrap{position:relative}
-.sobres .wrap::before{content:"";position:absolute;z-index:-1;inset:-12% -14%;background:radial-gradient(closest-side,rgba(252,247,244,.92) 45%,rgba(252,247,244,0))}
-.sobre-ico{display:block;width:64px;height:64px;margin:0 auto 2px;fill:none;stroke:var(--steel);stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
-.sobre-ico .cora{fill:var(--rose-d);stroke:none}
-.sobres .resumen{margin-top:12px}
 .cierre{padding-top:96px;padding-bottom:calc(var(--alto-foto)*.215)}
 .cierre .firma{position:relative;display:inline-block}
 .cierre .firma .brilla{font-size:clamp(4.6rem,23vw,7.4rem)}
@@ -234,6 +231,13 @@ h2.brilla{text-wrap:balance;font-size:clamp(3rem,13.4vw,4.4rem)}
 .forma .falta:empty{display:none}
 .forma .btn{display:flex;width:100%;text-align:center}
 .forma .aviso{margin-top:12px;text-align:center;font-size:1.1rem;line-height:1.25;color:var(--steel)}
+/* sobres que caen dentro de su ventana, detrás del texto */
+.caen{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.caen svg{position:absolute;top:-44px;fill:#FFFDFB;stroke:var(--plata-o);stroke-width:1.5;stroke-linejoin:round;opacity:0}
+.caen .ac{fill:var(--rose);stroke:none}
+.portal.abierto .caen svg{animation:cae 8s linear infinite}
+@keyframes cae{0%{transform:translateY(0) rotate(var(--g));opacity:0}25%{opacity:.6}50%{transform:translateY(280px) rotate(calc(var(--g)*-1))}80%{opacity:.6}100%{transform:translateY(560px) rotate(var(--g));opacity:0}}
+#p-sobres .carta-in{position:relative;padding-bottom:44px;text-wrap:balance}
 .sw{display:flex;flex-wrap:wrap;justify-content:center;gap:14px 8px;margin-top:18px}
 .sw figure{width:76px}
 .sw span{display:block;width:52px;height:52px;margin:0 auto 6px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px var(--silver-2),0 6px 14px rgba(0,0,0,.18)}
@@ -296,7 +300,7 @@ h2.brilla{text-wrap:balance;font-size:clamp(3rem,13.4vw,4.4rem)}
   .cd>div,.botones .abre,.botones .abre:nth-child(even){transform:scale(.94)}
   .carta{transform:scale(.94)}
   .rv.in,.gr.in .palabra,.cd.in>div,.botones.in .abre,.portal.abierto .carta{transform:none;transition-timing-function:ease-out}
-  .sprig use,.hint i,.cd b.cambia{animation:none}
+  .sprig use,.hint i,.cd b.cambia,.portal.abierto .caen svg{animation:none}
   @keyframes estrella{0%,100%{transform:scale(.8);opacity:0}25%,65%{transform:scale(1);opacity:1}45%{transform:scale(.9);opacity:.5}}
 }
 </style>
@@ -408,21 +412,14 @@ h2.brilla{text-wrap:balance;font-size:clamp(3rem,13.4vw,4.4rem)}
     <p class="resumen gr palabras">Viernes 29 de enero, 6:30 p.m.<br>Bárbaro Campestre, sector Sajonia</p>
     <p class="guia rv d1">Toca un botón para ver los detalles</p>
     <div class="botones gr">
-      <button class="abre" type="button" data-portal="p-fecha" aria-haspopup="dialog"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="6" y="9" width="28" height="25" rx="4"/><path d="M6 17h28M13 5v7M27 5v7"/><path d="M20 30c-4-3-5.500-4.600-5.500-6.400a2.700 2.700 0 0 1 5.500-.8 2.700 2.700 0 0 1 5.500.8C25.500 25.400 24 27 20 30z"/></svg>Fecha y hora</button>
-      <button class="abre" type="button" data-portal="p-lugar" aria-haspopup="dialog"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 36C12 27 8 21 8 15.500a12 12 0 0 1 24 0C32 21 28 27 20 36z"/><circle cx="20" cy="15.500" r="4.500"/></svg>Cómo llegar</button>
-      <button class="abre" type="button" data-portal="p-adultos" aria-haspopup="dialog"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="16.500" y="15.500" width="7" height="9" rx="2"/><path d="M16.500 18 6 11.500c-1.500 5-1.500 12 0 17L16.500 22M23.500 18 34 11.500c1.500 5 1.500 12 0 17L23.500 22"/></svg>Vestuario adultos</button>
-      <button class="abre" type="button" data-portal="p-jovenes" aria-haspopup="dialog"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M14 5v5c0 3 1.500 5 2 8L8 33c7 3 17 3 24 0l-8-15c.5-3 2-5 2-8V5M14 9c3 3 9 3 12 0M16 18h8"/></svg>Vestuario jóvenes</button>
+      <button class="abre" type="button" data-portal="p-fecha" aria-haspopup="dialog"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="6" y="9" width="28" height="25" rx="4"/><path d="M6 17h28M13 5v7M27 5v7"/><path class="ac" d="M20 30c-4-3-5.500-4.600-5.500-6.400a2.700 2.700 0 0 1 5.500-.8 2.700 2.700 0 0 1 5.500.8C25.500 25.400 24 27 20 30z"/></svg>Fecha y hora</button>
+      <button class="abre" type="button" data-portal="p-lugar" aria-haspopup="dialog"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 36C12 27 8 21 8 15.500a12 12 0 0 1 24 0C32 21 28 27 20 36z"/><circle class="ac" cx="20" cy="15.500" r="4.500"/></svg>Cómo llegar</button>
+      <button class="abre" type="button" data-portal="p-adultos" aria-haspopup="dialog"><svg viewBox="0 0 40 40" aria-hidden="true"><rect class="ac" x="16.500" y="15.500" width="7" height="9" rx="2"/><path d="M16.500 18 6 11.500c-1.500 5-1.500 12 0 17L16.500 22M23.500 18 34 11.500c1.500 5 1.500 12 0 17L23.500 22"/></svg>Vestuario adultos</button>
+      <button class="abre" type="button" data-portal="p-jovenes" aria-haspopup="dialog"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M14 5v5c0 3 1.500 5 2 8L8 33c7 3 17 3 24 0l-8-15c.5-3 2-5 2-8V5M14 9c3 3 9 3 12 0"/><path class="ac" d="M15.500 16.500h9v3h-9z"/></svg>Vestuario jóvenes</button>
+      <button class="abre ancho" type="button" data-portal="p-sobres" aria-haspopup="dialog"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="4" y="9" width="32" height="23" rx="3"/><path d="m5 11 15 12 15-12"/><path class="ac" d="M20 30c-4-3-5.500-4.600-5.500-6.400a2.700 2.700 0 0 1 5.500-.8 2.700 2.700 0 0 1 5.500.8c0 1.800-1.500 3.400-5.500 6.400z"/></svg>Lluvia de sobres</button>
+      <button class="abre principal" type="button" data-portal="p-rsvp" aria-haspopup="dialog"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 34C9 26 5 20.500 5 14.500A7.800 7.800 0 0 1 20 12a7.800 7.800 0 0 1 15 2.500C35 20.500 31 26 20 34z"/><path d="m14 19 4.500 4.500L27 15"/></svg>Confirmar asistencia</button>
     </div>
-    <div class="rv"><button class="abre principal" type="button" data-portal="p-rsvp" aria-haspopup="dialog"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="4" y="9" width="32" height="23" rx="3"/><path d="m5 11 15 12 15-12"/></svg>Confirmar asistencia</button></div>
     <p class="plazo rv">Por favor, confirmar antes del <b>18 de enero</b></p>
-  </div>
-</section>
-
-<section class="sobres">
-  <div class="wrap">
-    <svg class="sobre-ico rv" viewBox="0 0 40 40" aria-hidden="true"><rect x="4" y="9" width="32" height="23" rx="3"/><path d="m5 11 15 12 15-12"/><path class="cora" d="M20 30c-4-3-5.500-4.600-5.500-6.400a2.700 2.700 0 0 1 5.500-.8 2.700 2.700 0 0 1 5.500.8c0 1.800-1.500 3.400-5.500 6.400z"/></svg>
-    <h2 class="brilla escribe">Lluvia de sobres</h2>
-    <p class="resumen gr palabras">Tu presencia es el mejor regalo</p>
   </div>
 </section>
 
@@ -492,6 +489,16 @@ h2.brilla{text-wrap:balance;font-size:clamp(3rem,13.4vw,4.4rem)}
     <h2 class="brilla escribe" id="t-jovenes">Vestuario jóvenes</h2>
     <div class="bloque"><p class="label">Mujeres</p><p class="v">Vestido negro corto</p></div>
     <div class="bloque"><p class="label">Hombres</p><p class="v">Camisa y pantalón negro</p></div>
+  </div></div></div>
+
+<div class="portal" id="p-sobres" role="dialog" aria-modal="true" aria-labelledby="t-sobres"><div class="carta">
+  <button class="cerrar" type="button" aria-label="Cerrar"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 3l14 14M17 3 3 17"/></svg></button>
+  <div class="caen" aria-hidden="true"><svg viewBox="0 0 40 40" style="left:3%;width:32px;--g:-16deg;animation-duration:7s;animation-delay:0.2s"><rect x="4" y="9" width="32" height="23" rx="3"/><path d="m5 11 15 12 15-12"/><path class="ac" d="M20 30c-4-3-5.500-4.600-5.500-6.400a2.700 2.700 0 0 1 5.500-.8 2.700 2.700 0 0 1 5.500.8c0 1.800-1.500 3.400-5.500 6.400z"/></svg><svg viewBox="0 0 40 40" style="left:11%;width:24px;--g:14deg;animation-duration:8.5s;animation-delay:3.1s"><rect x="4" y="9" width="32" height="23" rx="3"/><path d="m5 11 15 12 15-12"/><path class="ac" d="M20 30c-4-3-5.500-4.600-5.500-6.400a2.700 2.700 0 0 1 5.500-.8 2.700 2.700 0 0 1 5.500.8c0 1.800-1.500 3.400-5.500 6.400z"/></svg><svg viewBox="0 0 40 40" style="left:1%;width:28px;--g:-10deg;animation-duration:7.6s;animation-delay:5.2s"><rect x="4" y="9" width="32" height="23" rx="3"/><path d="m5 11 15 12 15-12"/><path class="ac" d="M20 30c-4-3-5.500-4.600-5.500-6.400a2.700 2.700 0 0 1 5.500-.8 2.700 2.700 0 0 1 5.500.8c0 1.800-1.500 3.400-5.500 6.400z"/></svg><svg viewBox="0 0 40 40" style="left:92%;width:24px;--g:18deg;animation-duration:8.2s;animation-delay:1.4s"><rect x="4" y="9" width="32" height="23" rx="3"/><path d="m5 11 15 12 15-12"/><path class="ac" d="M20 30c-4-3-5.500-4.600-5.500-6.400a2.700 2.700 0 0 1 5.500-.8 2.700 2.700 0 0 1 5.500.8c0 1.800-1.500 3.400-5.500 6.400z"/></svg><svg viewBox="0 0 40 40" style="left:85%;width:32px;--g:-14deg;animation-duration:7.2s;animation-delay:4.1s"><rect x="4" y="9" width="32" height="23" rx="3"/><path d="m5 11 15 12 15-12"/><path class="ac" d="M20 30c-4-3-5.500-4.600-5.500-6.400a2.700 2.700 0 0 1 5.500-.8 2.700 2.700 0 0 1 5.500.8c0 1.800-1.500 3.400-5.500 6.400z"/></svg><svg viewBox="0 0 40 40" style="left:89%;width:26px;--g:12deg;animation-duration:8.8s;animation-delay:2.2s"><rect x="4" y="9" width="32" height="23" rx="3"/><path d="m5 11 15 12 15-12"/><path class="ac" d="M20 30c-4-3-5.500-4.600-5.500-6.400a2.700 2.700 0 0 1 5.500-.8 2.700 2.700 0 0 1 5.500.8c0 1.800-1.500 3.400-5.500 6.400z"/></svg></div>
+  <div class="carta-in"><picture><source type="image/avif" data-srcset="assets/flores-arriba.avif"><img data-src="assets/flores-arriba.webp" class="flor" alt=""></picture>
+    <h2 class="brilla escribe" id="t-sobres">Lluvia de sobres</h2>
+    <div class="bloque"><p class="v">Tu presencia es el mejor regalo</p></div>
+    <p class="bloque">Y si además quieres darme un detalle, lo recibiré con todo mi cariño en un sobre.</p>
+    <p class="tip">Gracias por ser parte de mis 15 años.</p>
   </div></div></div>
 
 <div class="portal" id="p-rsvp" role="dialog" aria-modal="true" aria-labelledby="t-rsvp"><div class="carta">
