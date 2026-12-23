@@ -164,6 +164,8 @@ h2.brilla{text-wrap:balance;font-size:clamp(3rem,13.4vw,4.4rem)}
 .details{padding-top:88px}
 .resumen{font-size:clamp(1.2rem,5.6vw,1.5rem);font-weight:600;line-height:1.3;color:var(--mauve)}
 .guia{margin-top:14px;font-style:italic;color:var(--steel)}
+.plazo{margin-top:20px;font-size:clamp(1.3rem,5.8vw,1.5rem);font-weight:600;line-height:1.25;color:var(--mauve);text-wrap:balance}
+.plazo b{font-weight:600;color:var(--rose-d);white-space:nowrap}
 .botones{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px}
 .abre{
   position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:124px;padding:16px 8px;
@@ -221,9 +223,10 @@ h2.brilla{text-wrap:balance;font-size:clamp(3rem,13.4vw,4.4rem)}
 .forma textarea{height:84px;resize:none}
 .forma input:focus,.forma textarea:focus{outline:3px solid var(--rose-d);outline-offset:1px}
 .forma [aria-invalid=true]{border:2px solid #B3261E}
+.forma .ayuda{margin:-2px 0 7px;font-size:1.08rem;line-height:1.2;color:var(--steel)}
 .forma .falta{margin-top:5px;font-size:1.1rem;font-weight:600;line-height:1.2;color:#B3261E}
 .forma .falta:empty{display:none}
-.forma .btn{display:flex;width:100%}
+.forma .btn{display:flex;width:100%;text-align:center}
 .forma .aviso{margin-top:12px;text-align:center;font-size:1.1rem;line-height:1.25;color:var(--steel)}
 .sw{display:flex;flex-wrap:wrap;justify-content:center;gap:14px 8px;margin-top:18px}
 .sw figure{width:76px}
@@ -405,6 +408,7 @@ h2.brilla{text-wrap:balance;font-size:clamp(3rem,13.4vw,4.4rem)}
       <button class="abre" type="button" data-portal="p-jovenes" aria-haspopup="dialog"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M14 5v5c0 3 1.500 5 2 8L8 33c7 3 17 3 24 0l-8-15c.5-3 2-5 2-8V5M14 9c3 3 9 3 12 0M16 18h8"/></svg>Vestuario jóvenes</button>
     </div>
     <div class="rv"><button class="abre principal" type="button" data-portal="p-rsvp" aria-haspopup="dialog"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="4" y="9" width="32" height="23" rx="3"/><path d="m5 11 15 12 15-12"/></svg>Confirmar asistencia</button></div>
+    <p class="plazo rv">Por favor, confirmar antes del <b>29 de diciembre</b></p>
   </div>
 </section>
 
@@ -483,7 +487,8 @@ h2.brilla{text-wrap:balance;font-size:clamp(3rem,13.4vw,4.4rem)}
     <p class="bloque">Confirma tu asistencia para que esta noche sea perfecta.</p>
     <form class="forma" id="forma" novalidate autocomplete="on">
       <label for="f-nombre">Nombre</label>
-      <input id="f-nombre" name="name" type="text" autocomplete="name" autocapitalize="words" enterkeyhint="next" maxlength="80" required aria-describedby="e-nombre">
+      <p class="ayuda" id="a-nombre">Por favor, diligencia tu nombre completo</p>
+      <input id="f-nombre" name="name" type="text" autocomplete="name" autocapitalize="words" enterkeyhint="next" maxlength="80" required aria-describedby="a-nombre e-nombre">
       <p class="falta" id="e-nombre" role="alert"></p>
       <label for="f-mensaje">Mensaje <small>(opcional)</small></label>
       <textarea id="f-mensaje" maxlength="300"></textarea>
@@ -842,11 +847,18 @@ const Cancion = (function(){
   }
   function revisar(){
     const bien = !!nombre.value.trim();
-    $('e-nombre').textContent = bien ? '' : 'Escribe tu nombre'; nombre.setAttribute('aria-invalid', String(!bien));
+    $('e-nombre').textContent = bien ? '' : 'Escribe tu nombre completo'; nombre.setAttribute('aria-invalid', String(!bien));
     return bien;
   }
   $('forma').addEventListener('input', () => { if(nombre.getAttribute('aria-invalid') === 'true') revisar(); armar(); });
-  enlace.addEventListener('click', e => { armar(); if(!revisar()){ e.preventDefault(); nombre.focus(); } });
+  // copia para la hoja de Google; WhatsApp abre igual aunque esto falle
+  let anotado = '';
+  function anotar(){
+    const datos = JSON.stringify({nombre:nombre.value.trim(), mensaje:mensaje.value.trim()});
+    if(datos === anotado) return; anotado = datos;
+    fetch('/confirmar', {method:'POST', headers:{'Content-Type':'application/json'}, body:datos, keepalive:true}).then(r => { if(!r.ok) throw 0; }).catch(() => { anotado = ''; });
+  }
+  enlace.addEventListener('click', e => { armar(); if(!revisar()){ e.preventDefault(); return nombre.focus(); } anotar(); });
   $('forma').addEventListener('submit', e => e.preventDefault());
   nombre.addEventListener('keydown', e => { if(e.key === 'Enter'){ e.preventDefault(); mensaje.focus(); } });
   armar();

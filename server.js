@@ -24,7 +24,46 @@ function comprimir(target, st, tipo) {
   return comprimidos.get(clave);
 }
 
+// ===== Confirmaciones: pasan a la hoja de Google. La dirección va en la variable HOJA_URL de Railway, no en el código =====
+const HOJA_URL = process.env.HOJA_URL || '';
+const visitas = new Map(); // tope por persona, para que nadie llene la hoja de basura
+setInterval(() => visitas.clear(), 10 * 60 * 1000).unref();
+
+async function guardar(datos) {
+  for (let intento = 1; intento <= 3; intento++) {
+    try {
+      const r = await fetch(HOJA_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(datos), signal: AbortSignal.timeout(15000) });
+      if (r.ok && (await r.text()).trim() === 'ok') return true;
+      console.error(`Hoja: respuesta ${r.status} (intento ${intento})`);
+    } catch (e) { console.error(`Hoja: ${e.name} (intento ${intento})`); }
+    await new Promise(ok => setTimeout(ok, intento * 1500));
+  }
+  return false;
+}
+
+function confirmar(req, res) {
+  const responder = (estado, texto) => { if (!res.headersSent) { res.writeHead(estado, { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store' }); res.end(texto); } };
+  if (req.method !== 'POST') return responder(405, 'Solo POST');
+  const quien = req.headers['x-real-ip'] || (req.headers['x-forwarded-for'] || '').split(',')[0].trim() || req.socket.remoteAddress;
+  const van = (visitas.get(quien) || 0) + 1; visitas.set(quien, van);
+  if (van > 30) return responder(429, 'Demasiados intentos');
+  const partes = []; let peso = 0;
+  req.on('data', c => { peso += c.length; if (peso > 8192) { responder(413, 'Muy largo'); req.destroy(); } else partes.push(c); });
+  req.on('error', () => {});
+  req.on('end', async () => {
+    let d;
+    try { d = JSON.parse(Buffer.concat(partes).toString('utf8')); } catch { return responder(400, 'Datos inválidos'); }
+    const limpio = (t, n) => typeof t === 'string' ? t.replace(/[\u0000-\u0008\u000b-\u001f\u007f]/g, '').trim().slice(0, n) : '';
+    const datos = { nombre: limpio(d && d.nombre, 80), mensaje: limpio(d && d.mensaje, 300) };
+    if (!datos.nombre) return responder(400, 'Falta el nombre');
+    if (!HOJA_URL) { console.error('Falta la variable HOJA_URL'); return responder(503, 'Hoja sin conectar'); }
+    const bien = await guardar(datos);
+    responder(bien ? 200 : 502, bien ? 'ok' : 'No se pudo guardar');
+  });
+}
+
 http.createServer((req, res) => {
+  if (req.url.split('?')[0] === '/confirmar') return confirmar(req, res);
   let p;
   try { p = decodeURIComponent(req.url.split('?')[0]); } catch { p = '/'; }
   if (p === '/') p = '/index.html';
