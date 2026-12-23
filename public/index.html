@@ -36,6 +36,8 @@
   --alto-foto:max(126vh,calc(var(--ancho)*2.3334));
   --suave:cubic-bezier(.16,1,.3,1);
 }
+:root{--sv:1vh;--datos:228px;--libre:calc(var(--sv)*99 - var(--alto-foto)*.222)}
+@supports (height:100svh){:root{--sv:1svh}}
 @supports (height:100lvh){:root{--alto-foto:max(126lvh,calc(var(--ancho)*2.3334))}}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;overflow-x:hidden}
@@ -123,19 +125,19 @@ h2.brilla{text-wrap:balance;font-size:clamp(3rem,13.4vw,4.4rem)}
 /* ========= PORTADA ========= */
 .hero{position:relative;height:100vh;height:100svh;min-height:max(520px,calc(var(--alto-foto)*.5))}
 .hero-in{position:absolute;left:0;right:0;top:calc(var(--alto-foto)*.222);bottom:1%;display:flex;flex-direction:column;justify-content:flex-start;align-items:center}
-.corona{position:relative;flex:none;height:min(12vw,5.6svh,54px);aspect-ratio:3/2;margin-bottom:5px}
+.corona{position:relative;flex:none;height:min(12vw,calc(var(--sv)*5.6),54px);aspect-ratio:3/2;margin-bottom:5px}
 .corona>svg:first-child{display:block;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 2px 3px rgba(90,98,122,.35))}
 .corona .glint{width:20px;height:20px;margin-left:-10px}
 .corona .luz{animation:luz-corona 3.8s ease-in-out 1.2s infinite}
 @keyframes luz-corona{0%{transform:translateX(0) skewX(-14deg)}45%,100%{transform:translateX(190px) skewX(-14deg)}}
 .eyebrow{font-family:var(--caps);font-weight:600;font-size:clamp(1.2rem,5.8vw,1.6rem);line-height:1.3;letter-spacing:.08em;color:var(--mauve)}
-.xv{font-size:min(39vw,19svh,13rem);line-height:1.05;margin-top:-.07em}
+.xv{font-size:min(39vw,calc(var(--sv)*19),13rem,max(4rem,calc((var(--libre) - var(--datos))*.5)));line-height:1.05;margin-top:-.1em}
 .nombre{position:relative}
-.nombre h1{font-size:min(29vw,15svh,10.4rem);line-height:1.15;margin-top:-.16em}
+.nombre h1{font-size:min(29vw,calc(var(--sv)*15),10.4rem,max(4.4rem,calc((var(--libre) - var(--datos))*.45)));line-height:1.15;margin-top:-.24em}
 .surname{font-family:var(--caps);font-weight:600;font-size:clamp(.95rem,4.3vw,1.25rem);letter-spacing:.14em;color:var(--mauve)}
-.date{margin-top:20px;font-size:clamp(1.4rem,6.2vw,1.8rem);font-style:italic;color:var(--mauve)}
-.hint{margin-top:14px;font-size:1.05rem;font-style:italic;color:var(--steel)}
-.hint i{display:block;width:1px;height:26px;margin:6px auto 0;background:linear-gradient(var(--rose-d),transparent);animation:drop 2.2s ease-in-out infinite}
+.date{margin-top:min(20px,calc(var(--libre)*.03));font-size:clamp(1.4rem,6.2vw,1.8rem);font-style:italic;color:var(--mauve)}
+.hint{margin-top:min(14px,calc(var(--libre)*.02));font-size:1.05rem;line-height:1.2;font-style:italic;color:var(--steel)}
+.hint i{display:block;width:1px;height:20px;margin:4px auto 0;background:linear-gradient(var(--rose-d),transparent);animation:drop 2.2s ease-in-out infinite}
 @keyframes drop{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
 
 /* ========= FRASE · PADRES · CUENTA ========= */
@@ -160,7 +162,7 @@ h2.brilla{text-wrap:balance;font-size:clamp(3rem,13.4vw,4.4rem)}
 
 /* ========= BOTONES QUE ABREN VENTANAS ========= */
 .details{padding-top:88px}
-.resumen{font-size:1.5rem;font-weight:600;line-height:1.3;color:var(--mauve)}
+.resumen{font-size:clamp(1.2rem,5.6vw,1.5rem);font-weight:600;line-height:1.3;color:var(--mauve)}
 .guia{margin-top:14px;font-style:italic;color:var(--steel)}
 .botones{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px}
 .abre{
@@ -197,7 +199,7 @@ h2.brilla{text-wrap:balance;font-size:clamp(3rem,13.4vw,4.4rem)}
 /* ========= VENTANAS ========= */
 .portal{position:fixed;inset:0;z-index:10;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(91,45,64,.46);-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px);opacity:0;visibility:hidden;transition:opacity .35s,visibility 0s .35s}
 .portal.abierto{opacity:1;visibility:visible;transition:opacity .35s}
-.carta{position:relative;width:min(100%,430px);max-height:calc(100vh - 36px);max-height:calc(100svh - 36px);max-height:calc(var(--visible,100svh) - 36px);display:flex;border-radius:28px;background:linear-gradient(180deg,#FFFDFB,#FBEDF0);border:1px solid var(--plata);box-shadow:0 30px 80px rgba(60,20,36,.45);text-align:center;overflow:hidden;transform:scale(.25) rotate(-5deg);opacity:0;transition:transform .32s ease-in,opacity .25s}
+.carta{position:relative;width:min(100%,430px);max-height:calc(100vh - 36px);max-height:calc(var(--visible,calc(var(--sv)*100)) - 36px);display:flex;border-radius:28px;background:linear-gradient(180deg,#FFFDFB,#FBEDF0);border:1px solid var(--plata);box-shadow:0 30px 80px rgba(60,20,36,.45);text-align:center;overflow:hidden;transform:scale(.25) rotate(-5deg);opacity:0;transition:transform .32s ease-in,opacity .25s}
 .portal.abierto .carta{transform:none;opacity:1;transition:transform .75s cubic-bezier(.2,1.25,.35,1),opacity .3s}
 .carta-in{flex:1;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:0 22px 32px}
 .carta .flor{display:block;width:calc(100% + 44px);max-width:none;margin:0 -22px -46px;height:190px;object-fit:cover;object-position:50% 42%;-webkit-mask-image:linear-gradient(#000 60%,transparent);mask-image:linear-gradient(#000 60%,transparent)}
@@ -208,6 +210,7 @@ h2.brilla{text-wrap:balance;font-size:clamp(3rem,13.4vw,4.4rem)}
 .carta-in>*:not(.flor){opacity:0;transform:translateY(16px)}
 .portal.abierto .carta-in>*:not(.flor){opacity:1;transform:none;transition:opacity .6s var(--suave),transform .6s var(--suave);transition-delay:calc(.18s + var(--i,0)*.08s)}
 .cerrar{position:absolute;z-index:2;top:12px;right:12px;width:46px;height:46px;border-radius:50%;border:1px solid var(--plata);background:rgba(255,253,251,.94);color:var(--rose-d);cursor:pointer;display:grid;place-items:center}
+.portal.teclado{padding:8px}.portal.teclado .carta{max-height:calc(var(--visible) - 16px)}.portal.teclado .cerrar{display:none}
 .cerrar svg{width:18px;height:18px;stroke:currentColor;stroke-width:2;stroke-linecap:round;fill:none}
 /* formulario de confirmación: letra de 16px o más para que el iPhone no haga zoom al escribir */
 #p-rsvp .flor{height:150px}
@@ -278,8 +281,8 @@ h2.brilla{text-wrap:balance;font-size:clamp(3rem,13.4vw,4.4rem)}
   88%,100%{transform:scale(0) rotate(80deg);opacity:0}
 }
 
-@media (max-height:640px),(min-width:560px) and (max-height:900px){.hint{display:none}}
-@media (min-width:560px) and (max-height:900px){.xv{font-size:15svh}.date{margin-top:8px}}
+@media (max-height:640px),(min-width:560px) and (max-height:900px){.hint{display:none}:root{--datos:200px}}
+@media (min-width:560px) and (max-height:900px){.xv{font-size:calc(var(--sv)*15)}.date{margin-top:8px}}
 
 /* con "menos movimiento" (también lo activa el ahorro de batería en algunos celulares)
    se quitan giros y desplazamientos grandes; quedan los fundidos, los brillos y pétalos lentos */
@@ -734,12 +737,21 @@ new IntersectionObserver((es, o) => es.forEach(e => { if(e.isIntersecting){ o.di
   document.querySelectorAll('[data-portal]').forEach(b => b.addEventListener('click', () => abrir(b)));
   document.querySelectorAll('.portal').forEach(p => p.addEventListener('click', e => { if(e.target === p || e.target.closest('.cerrar')) cerrar(); }));
   // con el teclado abierto, la ventana se encoge para que el campo que se escribe quede a la vista
-  if(window.visualViewport) visualViewport.addEventListener('resize', () => {
-    const v = visualViewport, teclado = abierta && v.scale < 1.05 && innerHeight - v.height > 120;
-    document.querySelectorAll('.portal').forEach(p => { p.style.bottom = teclado && p === abierta ? `${innerHeight - v.height}px` : ''; p.style.setProperty('--visible', teclado ? `${v.height}px` : '100svh'); });
-    const a = document.activeElement;
-    if(teclado && a.matches('input,textarea')) a.scrollIntoView({block:'center'});
-  });
+  if(window.visualViewport){
+    let antes = false;
+    const ajustar = () => {
+      const v = visualViewport, teclado = !!abierta && v.scale < 1.05 && innerHeight - v.height > 120;
+      document.querySelectorAll('.portal').forEach(p => {
+        const si = teclado && p === abierta; p.classList.toggle('teclado', si);
+        p.style.top = si ? `${v.offsetTop}px` : ''; p.style.bottom = si ? 'auto' : ''; p.style.height = si ? `${v.height}px` : '';
+        if(si) p.style.setProperty('--visible', `${v.height}px`); else p.style.removeProperty('--visible');
+      });
+      const c = document.activeElement;
+      if(teclado && !antes && c.matches('input,textarea')){ const m = c.closest('.carta-in'), x = c.getBoundingClientRect(), y = m.getBoundingClientRect(); m.scrollTop += x.top + x.height/2 - y.top - y.height/2; }
+      antes = teclado;
+    };
+    visualViewport.addEventListener('resize', ajustar); visualViewport.addEventListener('scroll', ajustar);
+  }
   addEventListener('keydown', e => {
     if(!abierta) return;
     if(e.key === 'Escape') cerrar();
@@ -767,9 +779,9 @@ const Cancion = (function(){
 
 /* ====== Entrada: sobre → video → tarjeta ====== */
 (function(){
-  const html = document.documentElement, intro = $('intro'), video = $('video'), sobre = $('sobre'), VIDEO = 'assets/intro.mp4';
+  const html = document.documentElement, intro = $('intro'), video = $('video'), sobre = $('sobre'), VIDEO = 'assets/intro.mp4', LIGERO = 'assets/intro-ligera.mp4';
   const corte = new AbortController(), ahorro = navigator.connection && (navigator.connection.saveData || /2g/.test(navigator.connection.effectiveType || ''));
-  let tocado = false, listo = false, abierta = false, pedida = null, direccion = null;
+  let tocado = false, listo = false, abierta = false, pedida = null, direccion = null, rapidez = 0; // bytes por segundo
   if('scrollRestoration' in history) history.scrollRestoration = 'manual';
   $('contenido').inert = true;
 
@@ -788,7 +800,9 @@ const Cancion = (function(){
     if(tocado || ahorro) return;
     try{
       const r = await fetch(VIDEO, {signal:corte.signal}); if(!r.ok) throw 0;
-      const b = await r.blob(); if(tocado) return;
+      const partes = [], lector = r.body.getReader(), inicio = performance.now(); let bajado = 0;
+      for(;;){ const {done, value} = await lector.read(); if(done) break; partes.push(value); bajado += value.length; rapidez = bajado / Math.max(.2, (performance.now() - inicio)/1000); }
+      if(tocado) return; const b = new Blob(partes, {type:'video/mp4'});
       direccion = URL.createObjectURL(b); video.preload = 'auto'; video.src = direccion; video.load(); listo = true;
     }catch(e){}
     if(!tocado) traerTarjeta().then(() => { if(!tocado) Cancion.preparar(); });
@@ -801,8 +815,8 @@ const Cancion = (function(){
     if(tocado) return; tocado = true;
     intro.classList.add('tocado'); $('tocar').disabled = true;
     Cancion.empezar();
-    // si el video no alcanzó a llegar, se reproduce a medida que baja
-    if(!listo){ corte.abort(); video.src = VIDEO; }
+    // si el video no alcanzó a llegar, se reproduce a medida que baja; con internet lento, el liviano para que no se corte
+    if(!listo){ corte.abort(); video.src = rapidez > 6e5 ? VIDEO : LIGERO; }
     setTimeout(traerTarjeta, listo ? 0 : 2500);
     const aviso = setTimeout(() => { $('espera').hidden = false; }, 500);
     setTimeout(() => { if(!abierta) $('saltar').hidden = false; }, 1500);
