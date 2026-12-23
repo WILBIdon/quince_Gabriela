@@ -197,7 +197,7 @@ h2.brilla{text-wrap:balance;font-size:clamp(3rem,13.4vw,4.4rem)}
 /* ========= VENTANAS ========= */
 .portal{position:fixed;inset:0;z-index:10;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(91,45,64,.46);-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px);opacity:0;visibility:hidden;transition:opacity .35s,visibility 0s .35s}
 .portal.abierto{opacity:1;visibility:visible;transition:opacity .35s}
-.carta{position:relative;width:min(100%,430px);max-height:calc(100vh - 36px);max-height:calc(100svh - 36px);display:flex;border-radius:28px;background:linear-gradient(180deg,#FFFDFB,#FBEDF0);border:1px solid var(--plata);box-shadow:0 30px 80px rgba(60,20,36,.45);text-align:center;overflow:hidden;transform:scale(.25) rotate(-5deg);opacity:0;transition:transform .32s ease-in,opacity .25s}
+.carta{position:relative;width:min(100%,430px);max-height:calc(100vh - 36px);max-height:calc(100svh - 36px);max-height:calc(var(--visible,100svh) - 36px);display:flex;border-radius:28px;background:linear-gradient(180deg,#FFFDFB,#FBEDF0);border:1px solid var(--plata);box-shadow:0 30px 80px rgba(60,20,36,.45);text-align:center;overflow:hidden;transform:scale(.25) rotate(-5deg);opacity:0;transition:transform .32s ease-in,opacity .25s}
 .portal.abierto .carta{transform:none;opacity:1;transition:transform .75s cubic-bezier(.2,1.25,.35,1),opacity .3s}
 .carta-in{flex:1;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:0 22px 32px}
 .carta .flor{display:block;width:calc(100% + 44px);max-width:none;margin:0 -22px -46px;height:190px;object-fit:cover;object-position:50% 42%;-webkit-mask-image:linear-gradient(#000 60%,transparent);mask-image:linear-gradient(#000 60%,transparent)}
@@ -209,6 +209,24 @@ h2.brilla{text-wrap:balance;font-size:clamp(3rem,13.4vw,4.4rem)}
 .portal.abierto .carta-in>*:not(.flor){opacity:1;transform:none;transition:opacity .6s var(--suave),transform .6s var(--suave);transition-delay:calc(.18s + var(--i,0)*.08s)}
 .cerrar{position:absolute;z-index:2;top:12px;right:12px;width:46px;height:46px;border-radius:50%;border:1px solid var(--plata);background:rgba(255,253,251,.94);color:var(--rose-d);cursor:pointer;display:grid;place-items:center}
 .cerrar svg{width:18px;height:18px;stroke:currentColor;stroke-width:2;stroke-linecap:round;fill:none}
+/* formulario de confirmación: letra de 16px o más para que el iPhone no haga zoom al escribir */
+#p-rsvp .flor{height:150px}
+.forma{margin-top:14px;text-align:left}
+.forma label,.forma .rotulo{display:block;margin:14px 0 5px;font-size:1.2rem;font-weight:600;line-height:1.2;color:var(--mauve)}
+.forma small{font-size:1.05rem;font-weight:500;color:var(--steel)}
+.forma input,.forma textarea{display:block;width:100%;min-height:52px;padding:11px 16px;border:1px solid #8E95A8;border-radius:16px;background:#fff;font-family:var(--serif);font-size:1.3rem;font-weight:500;line-height:1.25;color:var(--ink);-webkit-appearance:none;appearance:none}
+.forma textarea{height:84px;resize:none}
+.forma input:focus,.forma textarea:focus{outline:3px solid var(--rose-d);outline-offset:1px}
+.forma [aria-invalid=true]{border:2px solid #B3261E}
+.forma .falta{margin-top:5px;font-size:1.1rem;font-weight:600;line-height:1.2;color:#B3261E}
+.forma .falta:empty{display:none}
+.cuantos{display:grid;grid-template-columns:56px 1fr 56px;gap:10px}
+.cuantos input{text-align:center;font-size:1.5rem;font-weight:600;font-variant-numeric:lining-nums;-moz-appearance:textfield}
+.cuantos input::-webkit-inner-spin-button,.cuantos input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.cuantos button{height:52px;border:1px solid var(--rose-d);border-radius:16px;background:#fff;color:var(--rose-d);font:600 1.9rem/1 var(--serif);cursor:pointer;touch-action:manipulation}
+.cuantos button:disabled{opacity:.35}
+.forma .btn{display:flex;width:100%}
+.forma .aviso{margin-top:12px;text-align:center;font-size:1.1rem;line-height:1.25;color:var(--steel)}
 .sw{display:flex;flex-wrap:wrap;justify-content:center;gap:14px 8px;margin-top:18px}
 .sw figure{width:76px}
 .sw span{display:block;width:52px;height:52px;margin:0 auto 6px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px var(--silver-2),0 6px 14px rgba(0,0,0,.18)}
@@ -465,7 +483,22 @@ h2.brilla{text-wrap:balance;font-size:clamp(3rem,13.4vw,4.4rem)}
   <div class="carta-in"><picture><source type="image/avif" data-srcset="assets/flores-arriba.avif"><img data-src="assets/flores-arriba.webp" class="flor" alt=""></picture>
     <h2 class="brilla escribe" id="t-rsvp">¿Me acompañas?</h2>
     <p class="bloque">Confirma tu asistencia para que esta noche sea perfecta.</p>
-    <a class="btn" id="rsvp" target="_blank" rel="noopener" href="#">Confirmar por WhatsApp</a>
+    <form class="forma" id="forma" novalidate autocomplete="on">
+      <label for="f-nombre">Nombre</label>
+      <input id="f-nombre" name="name" type="text" autocomplete="name" autocapitalize="words" enterkeyhint="next" maxlength="80" required aria-describedby="e-nombre">
+      <p class="falta" id="e-nombre" role="alert"></p>
+      <label for="f-personas">Número de personas</label>
+      <div class="cuantos">
+        <button type="button" id="menos" aria-label="Una persona menos">−</button>
+        <input id="f-personas" type="number" inputmode="numeric" min="1" max="99" step="1" value="1" required aria-describedby="e-personas">
+        <button type="button" id="mas" aria-label="Una persona más">+</button>
+      </div>
+      <p class="falta" id="e-personas" role="alert"></p>
+      <label for="f-mensaje">Mensaje <small>(opcional)</small></label>
+      <textarea id="f-mensaje" maxlength="300"></textarea>
+      <a class="btn" id="rsvp" target="_blank" rel="noopener" href="#">Confirmar por WhatsApp</a>
+      <p class="aviso">Se abre WhatsApp con tu confirmación escrita. Solo falta tocar enviar.</p>
+    </form>
   </div></div></div>
 
 <canvas id="rafaga" aria-hidden="true"></canvas>
@@ -700,11 +733,18 @@ new IntersectionObserver((es, o) => es.forEach(e => { if(e.isIntersecting){ o.di
   addEventListener('popstate', ocultar);
   document.querySelectorAll('[data-portal]').forEach(b => b.addEventListener('click', () => abrir(b)));
   document.querySelectorAll('.portal').forEach(p => p.addEventListener('click', e => { if(e.target === p || e.target.closest('.cerrar')) cerrar(); }));
+  // con el teclado abierto, la ventana se encoge para que el campo que se escribe quede a la vista
+  if(window.visualViewport) visualViewport.addEventListener('resize', () => {
+    const v = visualViewport, teclado = abierta && v.scale < 1.05 && innerHeight - v.height > 120;
+    document.querySelectorAll('.portal').forEach(p => { p.style.bottom = teclado && p === abierta ? `${innerHeight - v.height}px` : ''; p.style.setProperty('--visible', teclado ? `${v.height}px` : '100svh'); });
+    const a = document.activeElement;
+    if(teclado && a.matches('input,textarea')) a.scrollIntoView({block:'center'});
+  });
   addEventListener('keydown', e => {
     if(!abierta) return;
     if(e.key === 'Escape') cerrar();
     if(e.key === 'Tab'){
-      const f = [...abierta.querySelectorAll('button,a[href]')], i = f.indexOf(document.activeElement);
+      const f = [...abierta.querySelectorAll('button:not(:disabled),a[href],input,textarea')], i = f.indexOf(document.activeElement);
       e.preventDefault(); f[(i + (e.shiftKey ? -1 : 1) + f.length) % f.length].focus();
     }
   });
@@ -790,8 +830,31 @@ const Cancion = (function(){
 })();
 
 /* ====== RSVP WhatsApp ====== */
-const msg = encodeURIComponent("¡Hola! Confirmo mi asistencia a los 15 años de Gabriela Vásquez Sánchez el 29 de enero de 2027. Nombre y número de personas: ");
-$('rsvp').href = `https://wa.me/${RSVP_PHONE}?text=${msg}`;
+(function(){
+  const nombre = $('f-nombre'), personas = $('f-personas'), mensaje = $('f-mensaje'), enlace = $('rsvp');
+  const cuantos = () => { const n = Number(personas.value); return Number.isInteger(n) && n >= 1 && n <= 99 ? n : 0; };
+  // el enlace siempre lleva lo que está escrito, así WhatsApp abre directo al tocarlo
+  function armar(){
+    const t = ["¡Hola! Confirmo mi asistencia a los 15 años de Gabriela Vásquez Sánchez el 29 de enero de 2027.", "",
+      `Nombre: ${nombre.value.trim()}`, `Número de personas: ${cuantos()}`];
+    if(mensaje.value.trim()) t.push(`Mensaje: ${mensaje.value.trim()}`);
+    enlace.href = `https://wa.me/${RSVP_PHONE}?text=${encodeURIComponent(t.join("\n"))}`;
+    $('menos').disabled = cuantos() === 1;
+  }
+  function marcar(campo, texto){ $(campo.getAttribute('aria-describedby')).textContent = texto; campo.setAttribute('aria-invalid', texto ? 'true' : 'false'); return !texto; }
+  const nombreBien = () => marcar(nombre, nombre.value.trim() ? '' : 'Escribe tu nombre'), personasBien = () => marcar(personas, cuantos() ? '' : 'Escribe cuántas personas van');
+  function sumar(n){ personas.value = Math.min(99, Math.max(1, (cuantos() || (n > 0 ? 0 : 2)) + n)); marcar(personas, ''); armar(); }
+  $('menos').addEventListener('click', () => sumar(-1)); $('mas').addEventListener('click', () => sumar(1));
+  $('forma').addEventListener('input', e => { if(e.target.getAttribute('aria-invalid') === 'true') (e.target === nombre ? nombreBien : personasBien)(); armar(); });
+  enlace.addEventListener('click', e => {
+    const a = nombreBien(), b = personasBien(); armar();
+    if(!a || !b){ e.preventDefault(); (a ? personas : nombre).focus(); }
+  });
+  $('forma').addEventListener('submit', e => e.preventDefault());
+  nombre.addEventListener('keydown', e => { if(e.key === 'Enter'){ e.preventDefault(); personas.focus(); } });
+  personas.addEventListener('keydown', e => { if(e.key === 'Enter'){ e.preventDefault(); mensaje.focus(); } });
+  armar();
+})();
 
 /* ====== Agregar al calendario (.ics) ====== */
 $('addCal').addEventListener('click', () => {
