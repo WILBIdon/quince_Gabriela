@@ -54,7 +54,9 @@ function confirmar(req, res) {
     let d;
     try { d = JSON.parse(Buffer.concat(partes).toString('utf8')); } catch { return responder(400, 'Datos inválidos'); }
     const limpio = (t, n) => typeof t === 'string' ? t.replace(/[\u0000-\u0008\u000b-\u001f\u007f]/g, '').trim().slice(0, n) : '';
-    const datos = { nombre: limpio(d && d.nombre, 80), mensaje: limpio(d && d.mensaje, 300) };
+    // el apóstrofo inicial le dice a la hoja "esto es texto": así nadie puede meter fórmulas
+    const seguro = (t, n) => { const x = limpio(t, n); return /^[=+\-@']/.test(x) ? "'" + x.slice(0, n - 1) : x; };
+    const datos = { nombre: seguro(d && d.nombre, 80), mensaje: seguro(d && d.mensaje, 300) };
     if (!datos.nombre) return responder(400, 'Falta el nombre');
     if (!HOJA_URL) { console.error('Falta la variable HOJA_URL'); return responder(503, 'Hoja sin conectar'); }
     const bien = await guardar(datos);
